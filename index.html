@@ -68,7 +68,11 @@ body.app #fsBtn{display:none}
 .coinrow img{width:28px;height:28px;border-radius:50%}
 .coinrow .nm{font-size:18px;font-weight:600}
 .coinrow .sy{font-size:13px;color:var(--muted);letter-spacing:.08em}
-.coinrow .nav{margin-left:auto;display:flex;gap:4px}
+.coinrow .nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav .pos{font-size:12px;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+.cyc{height:2px;border-radius:1px;background:var(--line);margin-top:16px;overflow:hidden;max-width:260px}
+.cyc i{display:block;height:100%;width:0;background:var(--muted)}
+.cyc.off{visibility:hidden}
 .nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
 .bigprice{font-family:'JetBrains Mono',monospace;font-weight:700;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;
   transition:color .6s}
@@ -83,18 +87,6 @@ body.app #fsBtn{display:none}
 .tfs button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;letter-spacing:.04em}
 .tfs button.on{background:var(--panel2);color:var(--text)}
 .tk-r .cl{position:absolute;top:12px;left:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-/* 2 – watchlist */
-.wl{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-auto-rows:minmax(0,1fr);overflow-y:auto}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;min-height:100px;min-width:0;cursor:pointer}
-.card .top{display:flex;align-items:center;gap:8px;font-size:13px}
-.card .top img{width:20px;height:20px;border-radius:50%}
-.card .top b{font-weight:600}
-.card .top .c{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap}
-.card .top .sy{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.card .p{font-family:'JetBrains Mono',monospace;font-weight:700;margin:8px 0 6px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;transition:color .6s}
-.card .p.fu{color:var(--up);transition:none}.card .p.fd{color:var(--down);transition:none}
-.card canvas{flex:1;width:100%;min-height:28px}
 
 /* 3 – blockchain */
 .bc{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
@@ -124,8 +116,6 @@ body.app #fsBtn{display:none}
 @media (orientation:portrait){
   .tk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
   .bc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
-  .wl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card .top .sy{display:none}
 }
 
 /* overlaye */
@@ -190,11 +180,12 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
           <img id="tkImg" alt="">
           <span class="nm" id="tkName">—</span>
           <span class="sy" id="tkSym"></span>
-          <span class="nav"><button id="prevCoin" aria-label="Předchozí">‹</button><button id="nextCoin" aria-label="Další">›</button></span>
+          <span class="nav"><span class="pos" id="tkPos"></span><button id="prevCoin" aria-label="Předchozí">‹</button><button id="nextCoin" aria-label="Další">›</button></span>
         </div>
         <div class="bigprice" id="tkPrice">—</div>
         <div><span class="chg" id="tkChg"></span></div>
         <div class="hl"><span>24h max<b class="mono" id="tkHi">—</b></span><span>24h min<b class="mono" id="tkLo">—</b></span></div>
+        <div class="cyc" id="cyc"><i id="cycBar"></i></div>
       </div>
       <div class="tk-r">
         <span class="cl" id="chartLb">Graf</span>
@@ -204,10 +195,7 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
     </div>
   </section>
 
-  <!-- 2: watchlist -->
-  <section class="page" data-title="Watchlist"><div class="wl" id="wl"></div></section>
-
-  <!-- 3: Cardano síť -->
+  <!-- 2: Cardano síť -->
   <section class="page" data-title="Cardano síť">
     <div class="bc">
       <div class="tile hero"><span class="lb">Epocha</span><span class="v" id="eNo">—</span>
@@ -220,7 +208,7 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
     </div>
   </section>
 
-  <!-- 4: hodiny -->
+  <!-- 3: hodiny -->
   <section class="page" data-title="Hodiny">
     <div class="clock">
       <div class="t" id="cTime">--:--</div>
@@ -246,7 +234,7 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 
     <div class="sec"><h3>Měna</h3><div class="seg" id="curSeg"><button data-v="usd">USD</button><button data-v="eur">EUR</button><button data-v="czk">CZK</button></div></div>
 
-    <div class="sec"><h3>Sledované mince <span class="muted" style="text-transform:none;letter-spacing:0">· ★ = hlavní na první stránce</span></h3>
+    <div class="sec"><h3>Sledované mince <span class="muted" style="text-transform:none;letter-spacing:0">· ★ = výchozí mince a cena na hodinách</span></h3>
       <div id="coinList"></div>
       <div style="display:flex;gap:6px;margin-top:10px"><input type="search" id="q" placeholder="Hledat minci (např. XRP, Kaspa…)" style="flex:1"></div>
       <div id="qRes"></div>
@@ -262,6 +250,9 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
       </div>
       <p class="note">Alert se spustí jednou (zvuk, vibrace, blikající okraj). Pak ho můžeš znovu aktivovat.</p>
     </div>
+
+    <div class="sec"><h3>Střídání mincí na první obrazovce</h3><div class="seg" id="cycSeg"><button data-v="0">Vypnuto</button><button data-v="10">10 s</button><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button><button data-v="300">5 min</button></div>
+      <p class="note">Obrazovka Cena postupně ukáže všechny sledované mince, každou po zvolenou dobu. Po dotyku se střídání na 30 s zastaví. Při automatickém přepínání stránek se pokračuje dál až po ukázání všech mincí.</p></div>
 
     <div class="sec"><h3>Automatické přepínání stránek</h3><div class="seg" id="rotSeg"><button data-v="0">Vypnuto</button><button data-v="10">10 s</button><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button></div></div>
 
@@ -290,7 +281,7 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 const CG='https://api.coingecko.com/api/v3', BN='https://api.binance.com', BF='https://cardano-mainnet.blockfrost.io/api/v0';
 const UP='#22c55e', DOWN='#ef4444';
 const LS='cryptodeck.v2';
-const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true};
+const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,cycle:15,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true};
 const APP=!!window.CryptoDeck;   // běží v Android aplikaci (Pixel 8 Pro)
 if(APP)document.body.classList.add('app');
 // Shelley: epocha 208 začala 29. 7. 2020 21:44:51 UTC (slot 4 492 800), epocha = 432 000 s
@@ -306,7 +297,9 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 
 const M={};          // data mincí podle CoinGecko id
 let rate=1;          // přepočet USDT -> zvolená měna
-let chart=null;      // {id,tf,pts:[[t,v]]}
+let view=S.main;     // mince právě zobrazená na první obrazovce (střídá se)
+const charts={};     // 'id|tf' -> {t,pts:[[t,v]]}
+const chartOf=(id=view,tf=S.tf)=>charts[id+'|'+tf];
 let chain={};
 let lastOk=0, wsLive=false;
 
@@ -388,7 +381,7 @@ function connectWS(){
     const c=+d.c, op=+d.o, prev=o.price;
     o.live=true; o.price=c*rate; o.ch24=op?(c-op)/op*100:o.ch24; o.high=+d.h*rate; o.low=+d.l*rate;
     lastOk=Date.now();
-    if(chart&&chart.id===o.id&&chart.pts.length){chart.pts[chart.pts.length-1][1]=o.price}
+    const ch=chartOf(o.id); if(ch&&ch.pts.length){ch.pts[ch.pts.length-1][1]=o.price}
     flash(o,prev); scheduleRender(); checkAlerts();
   };
   ws.onclose=()=>{wsLive=false;for(const o of Object.values(M))o.live=false;updStatus();
@@ -397,9 +390,11 @@ function connectWS(){
 }
 
 /* ---------- graf ---------- */
-async function loadChart(){
-  const o=M[S.main]; if(!o)return;
-  const tf=TF[S.tf];
+async function loadChart(force){
+  const o=M[view]; if(!o)return;
+  const tf=TF[S.tf], key=o.id+'|'+S.tf, had=charts[key];
+  // graf každé mince se drží 5 min, střídání mincí tak nezahlcuje API
+  if(!force&&had&&Date.now()-had.t<290000){drawMain();return}
   try{
     let pts;
     if(o.bin){
@@ -410,7 +405,7 @@ async function loadChart(){
       pts=d.prices;
     }
     if(o.price!=null&&pts.length)pts[pts.length-1][1]=o.price;
-    chart={id:o.id,tf:S.tf,pts}; drawMain();
+    charts[key]={t:Date.now(),pts}; if(o.id===view)drawMain();
   }catch(e){}
 }
 
@@ -447,18 +442,19 @@ function draw(cv,vals,big){
   }
 }
 function drawMain(){
-  const o=M[S.main];
+  const o=M[view], ch=chartOf();
   $('#chartLb').textContent=TF[S.tf].lb;
-  if(chart&&chart.id===S.main&&chart.tf===S.tf)draw($('#chart'),chart.pts.map(p=>p[1]),true);
-  else draw($('#chart'),o?.spark,true);
+  if(ch)draw($('#chart'),ch.pts.map(p=>p[1]),true);
+  else draw($('#chart'),S.tf==='1w'?o?.spark:null,true);
 }
 
 /* ---------- vykreslení ---------- */
 let rq=0, rqFull=false;
-function scheduleRender(full){rqFull=rqFull||!!full;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderTicker();renderWatch(rqFull);renderClockPrice();if(rqFull)drawMain();rqFull=false})}
+function scheduleRender(full){rqFull=rqFull||!!full;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderTicker();renderClockPrice();if(rqFull)drawMain();rqFull=false})}
 
 function renderTicker(){
-  const o=M[S.main]; if(!o)return;
+  const o=M[view]; if(!o)return;
+  const n=S.coins.length; $('#tkPos').textContent=n>1?`${S.coins.indexOf(view)+1}/${n}`:'';
   if($('#tkImg').getAttribute('src')!==o.image&&o.image)$('#tkImg').src=o.image;
   $('#tkName').textContent=o.name||o.id; $('#tkSym').textContent=o.symbol||'';
   const p=$('#tkPrice'); const txt=fmtP(o.price);
@@ -468,32 +464,10 @@ function renderTicker(){
 }
 function fitBig(){const p=$('#tkPrice');const vm=Math.min(innerWidth,innerHeight);fit(p,Math.min(150,vm*(innerWidth>innerHeight?0.2:0.16)),20)}
 
-let wlKey='';
-function renderWatch(full){
-  const el=$('#wl'), key=S.coins.join(',')+S.cur;
-  if(key!==wlKey){
-    wlKey=key;
-    el.innerHTML=S.coins.map(id=>`<div class="card" data-id="${esc(id)}"><div class="top"><img alt=""><b></b><span class="muted sy"></span><span class="c"></span></div><div class="p">—</div><canvas></canvas></div>`).join('');
-    full=true;
-  }
-  for(const card of el.children){
-    const o=M[card.dataset.id]; if(!o)continue;
-    const img=card.querySelector('img'); if(o.image&&img.getAttribute('src')!==o.image)img.src=o.image;
-    card.querySelector('b').textContent=o.symbol||o.id;
-    card.querySelector('.sy').textContent=o.name&&o.name.length<14?o.name:'';
-    const c=card.querySelector('.c'); c.className='c '+cls(o.ch24); c.textContent=fmtPct(o.ch24);
-    const p=card.querySelector('.p'), t=fmtP(o.price);
-    if(p.textContent!==t||full){p.textContent=t;fit(p,Math.min(40,Math.min(innerWidth,innerHeight)*0.09),14)}
-    if(full)draw(card.querySelector('canvas'),o.spark,false);
-  }
-}
 function flash(o,prev){
-  if(prev==null||o.price==null||o.price===prev)return;
+  if(prev==null||o.price==null||o.price===prev||o.id!==view)return;
   const k=o.price>prev?'fu':'fd';
-  const els=[];
-  if(o.id===S.main)els.push($('#tkPrice'));
-  const card=$(`#wl .card[data-id="${CSS.escape(o.id)}"] .p`); if(card)els.push(card);
-  for(const e of els){e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(k);setTimeout(()=>e.classList.remove(k),350)}
+  for(const e of [$('#tkPrice')]){e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(k);setTimeout(()=>e.classList.remove(k),350)}
 }
 
 const fmtC=v=>v==null||!isFinite(v)?'—':new Intl.NumberFormat('cs-CZ',{notation:'compact',maximumFractionDigits:2}).format(v);
@@ -618,13 +592,14 @@ function checkAlerts(){
 /* ---------- stránky ---------- */
 const pages=$('#pages'), pageEls=[...document.querySelectorAll('.page')];
 $('#dots').innerHTML=pageEls.map(()=>'<i></i>').join('');
-let cur=0, lastTouch=0, lastSwitch=Date.now();
+let cur=0, lastTouch=0, lastSwitch=Date.now(), lastCycle=Date.now(), cycShown=1;
 function curPage(){return Math.round(pages.scrollLeft/pages.clientWidth)}
 function onPage(){
   const i=curPage(); if(i===cur&&$('#dots i.on'))return; cur=i;
   [...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
   $('#pageTitle').textContent=pageEls[i]?.dataset.title||'';
   lastSwitch=Date.now();
+  if(i===0){cycShown=1;lastCycle=Date.now()}
 }
 pages.addEventListener('scroll',()=>requestAnimationFrame(onPage),{passive:true});
 function goPage(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior:smooth?'smooth':'auto'})}
@@ -635,12 +610,26 @@ let rzT;
 addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{goPage(cur,false);fitBig();scheduleRender(true)},120)});
 
 /* ---------- ovládání ---------- */
-function setMain(id){S.main=id;save();chart=null;scheduleRender(true);loadChart()}
-$('#prevCoin').onclick=()=>{const i=S.coins.indexOf(S.main);setMain(S.coins[(i-1+S.coins.length)%S.coins.length])};
-$('#nextCoin').onclick=()=>{const i=S.coins.indexOf(S.main);setMain(S.coins[(i+1)%S.coins.length])};
+function showCoin(id){view=id;lastCycle=Date.now();scheduleRender(true);loadChart()}
+const stepCoin=d=>{const n=S.coins.length,i=S.coins.indexOf(view);showCoin(S.coins[(i+d+n)%n])};
+$('#prevCoin').onclick=()=>stepCoin(-1);
+$('#nextCoin').onclick=()=>stepCoin(1);
 $('#tfs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tf=b.dataset.tf;save();markTf();drawMain();loadChart()});
 function markTf(){for(const b of $('#tfs').children)b.classList.toggle('on',b.dataset.tf===S.tf)}
-$('#wl').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;setMain(c.dataset.id);goPage(0)});
+
+/* střídání mincí na první obrazovce + automatické přepínání stránek (volá se každou sekundu) */
+function tick(){
+  const now=Date.now(), n=S.coins.length, idle=now-lastTouch>30000, free=!document.querySelector('.ov.show:not(#start)');
+  const cycOn=S.cycle>0&&n>1&&cur===0;
+  $('#cyc').classList.toggle('off',!cycOn);
+  if(cycOn)$('#cycBar').style.width=Math.min(100,(now-lastCycle)/(S.cycle*1000)*100)+'%';
+  if(!idle||!free){if(!idle)lastCycle=now;return}
+  const coinDue=cycOn&&now-lastCycle>=S.cycle*1000;
+  // na první stránce se při rotaci stránek čeká, až se ukážou všechny mince
+  const pageDue=S.rotate&&now-lastSwitch>=S.rotate*1000&&(!cycOn||(cycShown>=n&&coinDue));
+  if(pageDue){goPage((cur+1)%pageEls.length);lastSwitch=now;return}
+  if(coinDue){cycShown++;stepCoin(1)}
+}
 
 let wakeLock=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wakeLock=await navigator.wakeLock.request('screen')}}catch(e){}}
@@ -661,6 +650,7 @@ function seg(el,val,onSet){for(const b of el.children)b.classList.toggle('on',b.
 function renderSettings(){
   seg($('#curSeg'),S.cur,v=>{S.cur=v});
   seg($('#rotSeg'),S.rotate,v=>{S.rotate=+v});
+  seg($('#cycSeg'),S.cycle,v=>{S.cycle=+v;lastCycle=Date.now()});
   $('#blkSound').checked=S.blockSound; $('#blkSound').onchange=e=>{S.blockSound=e.target.checked;save()};
   seg($('#nightSeg'),S.night,v=>{S.night=v;applyNight()});
   $('#shiftOn').checked=S.shift; $('#shiftOn').onchange=e=>{S.shift=e.target.checked;save();if(!S.shift)pixelShift()};
@@ -679,8 +669,8 @@ function renderCoins(){
 }
 $('#coinList').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return; const id=b.closest('.row').dataset.id, i=S.coins.indexOf(id);
-  if(b.dataset.a==='main'){S.main=id;chart=null}
-  if(b.dataset.a==='del'&&S.coins.length>1){S.coins.splice(i,1);if(S.main===id)S.main=S.coins[0];S.alerts=S.alerts.filter(a=>a.coin!==id)}
+  if(b.dataset.a==='main'){S.main=id;view=id}
+  if(b.dataset.a==='del'&&S.coins.length>1){S.coins.splice(i,1);if(S.main===id)S.main=S.coins[0];if(view===id)view=S.main;S.alerts=S.alerts.filter(a=>a.coin!==id)}
   if(b.dataset.a==='up'&&i>0){[S.coins[i-1],S.coins[i]]=[S.coins[i],S.coins[i-1]]}
   save(); renderCoins(); renderAlerts();
 });
@@ -737,20 +727,21 @@ if(APP){$('#start').classList.remove('show');unlockAudio()}
 async function fullReload(){
   for(const k of Object.keys(M))if(!S.coins.includes(k))delete M[k];
   for(const o of Object.values(M)){o.live=false;o.price=null}
-  chart=null; wlKey=''; scheduleRender(true);
-  await loadMarkets(); await setupBinance(); loadChart();
+  for(const k of Object.keys(charts))delete charts[k];
+  if(!S.coins.includes(view))view=S.main;
+  scheduleRender(true);
+  await loadMarkets(); await setupBinance(); loadChart(true);
 }
 let lastRefresh=0;
 function refreshAll(){if(Date.now()-lastRefresh<10000)return;lastRefresh=Date.now();loadMarkets();loadBlock();loadNet();loadChart();if(!ws||ws.readyState>1)setupBinance()}
 
 setInterval(renderClock,1000);
-setInterval(()=>{updStatus();renderChain();
-  if(S.rotate&&Date.now()-lastSwitch>=S.rotate*1000&&Date.now()-lastTouch>30000&&!document.querySelector('.ov.show:not(#start)')){goPage((cur+1)%pageEls.length);lastSwitch=Date.now()}},1000);
+setInterval(()=>{updStatus();renderChain();tick()},1000);
 setInterval(()=>{applyNight();pixelShift()},60000);
 setInterval(loadMarkets,60000);
 setInterval(loadBlock,20000);
 setInterval(loadNet,600000);
-setInterval(loadChart,300000);
+setInterval(()=>loadChart(true),300000);
 
 (async function init(){
   renderClock(); markTf(); onPage(); applyNight();
