@@ -1,0 +1,7 @@
+# Podpisový klíč APK nesmí do veřejného repozitáře
+android/klic.jks
+android/klic.heslo.txt
+android/build/
+android/assets/
+*.apk
+*.idsig

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp plátno, bezpečná zóna 66dp uprostřed: rámeček displeje, graf a modrý bod -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#2A3340" android:strokeWidth="3"
+        android:pathData="M30,36 h48 a5,5 0 0 1 5,5 v26 a5,5 0 0 1 -5,5 h-48 a5,5 0 0 1 -5,-5 v-26 a5,5 0 0 1 5,-5 z" />
+    <path android:strokeColor="#22C55E" android:strokeWidth="3.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M31,62 L40,57 L47,59 L55,48 L62,52 L70,43 L76,45" />
+    <path android:fillColor="#4D8DFF"
+        android:pathData="M76,45 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+</vector>

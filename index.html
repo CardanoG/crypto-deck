@@ -15,7 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06080b;--panel:#0c1016;--panel2:#111720;--line:#1b222c;--text:#e9eef4;--muted:#7a8592;
+  /* OLED (Pixel 8 Pro): čistá černá = vypnuté pixely */
+  --bg:#000;--panel:#090c11;--panel2:#10151c;--line:#181e27;--text:#e9eef4;--muted:#7a8592;
+  --sx:0px;--sy:0px;
   --up:#22c55e;--down:#ef4444;--accent:#4d8dff;--glow:transparent;
 }
 *{box-sizing:border-box}
@@ -30,6 +32,11 @@ button,select,input{font:inherit;color:inherit}
 #led.on{animation:led 1s ease-in-out infinite}
 #led.pulse{animation:led 1s ease-in-out 2}
 @keyframes led{0%,100%{box-shadow:inset 0 0 0 2px var(--glow),inset 0 0 40px 0 transparent}50%{box-shadow:inset 0 0 0 4px var(--glow),inset 0 0 60px 4px var(--glow)}}
+
+/* ochrana OLED proti vypálení: celý obsah se každou minutu posune o pár pixelů */
+#pages,#bar,#dots{transform:translate(var(--sx),var(--sy));transition:transform 2s ease,filter 1.5s}
+body.night #pages,body.night #bar,body.night #dots{filter:brightness(.5) saturate(.7)}
+body.app #fsBtn{display:none}
 
 /* horní lišta */
 #bar{position:fixed;top:0;left:0;right:0;height:40px;z-index:10;display:flex;align-items:center;gap:12px;
@@ -258,6 +265,11 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 
     <div class="sec"><h3>Automatické přepínání stránek</h3><div class="seg" id="rotSeg"><button data-v="0">Vypnuto</button><button data-v="10">10 s</button><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button></div></div>
 
+    <div class="sec"><h3>Noční ztlumení displeje</h3><div class="seg" id="nightSeg"><button data-v="off">Vypnuto</button><button data-v="22-7">22–7 h</button><button data-v="23-6">23–6 h</button><button data-v="0-24">Stále</button></div>
+      <p class="note">V noci sníží jas obrazovky na minimum a ztmaví barvy. Šetří OLED displej i oči.</p>
+      <label class="row"><input type="checkbox" id="shiftOn"><span class="g">Ochrana OLED: posouvat obsah o pár pixelů každou minutu</span></label>
+    </div>
+
     <div class="sec"><h3>Zvuky</h3>
       <label class="row"><input type="checkbox" id="blkSound"><span class="g">Pípnout při začátku nové epochy Cardana</span><button class="btn sm" id="testSnd" type="button">Test</button></label>
     </div>
@@ -278,7 +290,9 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 const CG='https://api.coingecko.com/api/v3', BN='https://api.binance.com', BF='https://cardano-mainnet.blockfrost.io/api/v0';
 const UP='#22c55e', DOWN='#ef4444';
 const LS='cryptodeck.v2';
-const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,blockSound:true,alerts:[],tf:'1d',bfKey:''};
+const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true};
+const APP=!!window.CryptoDeck;   // běží v Android aplikaci (Pixel 8 Pro)
+if(APP)document.body.classList.add('app');
 // Shelley: epocha 208 začala 29. 7. 2020 21:44:51 UTC (slot 4 492 800), epocha = 432 000 s
 const SH_T=1596059091, SH_SLOT=4492800, SH_EP=208, EP_LEN=432000;
 const TF={'1d':{bi:'15m',bl:96,cg:1,lb:'24 hodin'},'1w':{bi:'1h',bl:168,cg:7,lb:'7 dní'},'1m':{bi:'4h',bl:180,cg:30,lb:'30 dní'}};
@@ -585,7 +599,7 @@ function fireAlert(title,price,up){
   $('#alert').classList.add('show'); led(up?UP:DOWN,'on');
   const seq=up?[[880,.14],[1175,.14],[1568,.3]]:[[1568,.14],[1175,.14],[880,.3]];
   let n=0; beep(seq); clearInterval(alertLoop); alertLoop=setInterval(()=>{if(++n>=4)clearInterval(alertLoop);beep(seq)},1600);
-  try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}
+  try{if(APP)CryptoDeck.vibrate('300,120,300,120,300');else navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}
 }
 $('#alert').addEventListener('click',()=>{$('#alert').classList.remove('show');$('#led').className='';clearInterval(alertLoop)});
 function checkAlerts(){
@@ -614,7 +628,7 @@ function onPage(){
 }
 pages.addEventListener('scroll',()=>requestAnimationFrame(onPage),{passive:true});
 function goPage(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior:smooth?'smooth':'auto'})}
-['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now()},{passive:true}));
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now();if(APP)unlockAudio()},{passive:true}));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')goPage(Math.min(pageEls.length-1,cur+1));if(e.key==='ArrowLeft')goPage(Math.max(0,cur-1))});
 
 let rzT;
@@ -648,6 +662,8 @@ function renderSettings(){
   seg($('#curSeg'),S.cur,v=>{S.cur=v});
   seg($('#rotSeg'),S.rotate,v=>{S.rotate=+v});
   $('#blkSound').checked=S.blockSound; $('#blkSound').onchange=e=>{S.blockSound=e.target.checked;save()};
+  seg($('#nightSeg'),S.night,v=>{S.night=v;applyNight()});
+  $('#shiftOn').checked=S.shift; $('#shiftOn').onchange=e=>{S.shift=e.target.checked;save();if(!S.shift)pixelShift()};
   $('#bfKey').value=S.bfKey||''; $('#bfKey').onchange=e=>{S.bfKey=e.target.value.trim();save();resetChain()};
   renderCoins(); renderAlerts();
 }
@@ -691,6 +707,32 @@ $('#alList').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#alAdd').onclick=()=>{const p=parseFloat(String($('#alPrice').value).replace(',','.'));if(!(p>0))return;
   S.alerts.push({coin:$('#alCoin').value,dir:$('#alDir').value,price:p,cur:S.cur,fired:false});$('#alPrice').value='';unlockAudio();save();renderAlerts()};
 
+/* ---------- Pixel 8 Pro / OLED ---------- */
+function isNight(){
+  if(S.night==='off')return false;
+  const [a,b]=S.night.split('-').map(Number), h=new Date().getHours();
+  return a<b?(h>=a&&h<b):(h>=a||h<b);
+}
+let nightOn=null;
+function applyNight(){
+  const n=isNight(); if(n===nightOn)return; nightOn=n;
+  document.body.classList.toggle('night',n);
+  try{if(APP)CryptoDeck.setBrightness(n?0.02:-1)}catch(e){}
+}
+function pixelShift(){
+  const r=()=>S.shift?(Math.round(Math.random()*8)-4)+'px':'0px';
+  document.documentElement.style.setProperty('--sx',r());
+  document.documentElement.style.setProperty('--sy',r());
+}
+// tlačítko Zpět v aplikaci: nejdřív zavře otevřené okno
+window.onBack=function(){
+  if($('#alert').classList.contains('show')){$('#alert').click();return true}
+  if($('#settings').classList.contains('show')){$('#setClose').click();return true}
+  if(cur>0){goPage(0);return true}
+  return false;
+};
+if(APP){$('#start').classList.remove('show');unlockAudio()}
+
 /* ---------- smyčky ---------- */
 async function fullReload(){
   for(const k of Object.keys(M))if(!S.coins.includes(k))delete M[k];
@@ -704,13 +746,14 @@ function refreshAll(){if(Date.now()-lastRefresh<10000)return;lastRefresh=Date.no
 setInterval(renderClock,1000);
 setInterval(()=>{updStatus();renderChain();
   if(S.rotate&&Date.now()-lastSwitch>=S.rotate*1000&&Date.now()-lastTouch>30000&&!document.querySelector('.ov.show:not(#start)')){goPage((cur+1)%pageEls.length);lastSwitch=Date.now()}},1000);
+setInterval(()=>{applyNight();pixelShift()},60000);
 setInterval(loadMarkets,60000);
 setInterval(loadBlock,20000);
 setInterval(loadNet,600000);
 setInterval(loadChart,300000);
 
 (async function init(){
-  renderClock(); markTf(); onPage();
+  renderClock(); markTf(); onPage(); applyNight();
   renderChain(); loadBlock(); loadNet();
   const ok=await loadMarkets();
   if(!ok)setTimeout(loadMarkets,8000);
