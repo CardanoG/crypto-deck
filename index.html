@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Crypto Deck</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080b;--panel:#0c1016;--panel2:#111720;--line:#1b222c;--text:#e9eef4;--muted:#7a8592;
+  --up:#22c55e;--down:#ef4444;--accent:#4d8dff;--glow:transparent;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:'Inter Tight',system-ui,sans-serif;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+
+/* LED okraj – rozsvítí se při alertu / novém bloku */
+#led{position:fixed;inset:0;pointer-events:none;z-index:50;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .4s}
+#led.on{animation:led 1s ease-in-out infinite}
+#led.pulse{animation:led 1s ease-in-out 2}
+@keyframes led{0%,100%{box-shadow:inset 0 0 0 2px var(--glow),inset 0 0 40px 0 transparent}50%{box-shadow:inset 0 0 0 4px var(--glow),inset 0 0 60px 4px var(--glow)}}
+
+/* horní lišta */
+#bar{position:fixed;top:0;left:0;right:0;height:40px;z-index:10;display:flex;align-items:center;gap:12px;
+  padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));font-size:13px;color:var(--muted)}
+#bar .title{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--text);opacity:.85}
+#status{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#status i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+#status.live i{background:var(--up);box-shadow:0 0 8px var(--up)}
+#status.poll i{background:var(--accent)}
+#status.off i{background:var(--down)}
+#bar .sp{flex:1}
+#barClock{font-size:13px;color:var(--text);opacity:.8}
+.icon-btn{background:none;border:0;padding:6px;margin:-6px;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+
+/* stránky */
+#pages{display:flex;height:100%;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;
+  padding:44px max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}
+#dots{position:fixed;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:10;pointer-events:none}
+#dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:all .3s}
+#dots i.on{width:18px;background:var(--text)}
+
+/* 1 – ticker */
+.tk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px}
+.tk-l{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.coinrow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.coinrow img{width:28px;height:28px;border-radius:50%}
+.coinrow .nm{font-size:18px;font-weight:600}
+.coinrow .sy{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.coinrow .nav{margin-left:auto;display:flex;gap:4px}
+.nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
+.bigprice{font-family:'JetBrains Mono',monospace;font-weight:700;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;
+  transition:color .6s}
+.bigprice.fu{color:var(--up);transition:none}.bigprice.fd{color:var(--down);transition:none}
+.chg{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:clamp(15px,4.2vmin,26px);font-weight:600}
+.chg .pill{padding:3px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.hl{display:flex;gap:18px;margin-top:14px;font-size:13px;color:var(--muted)}
+.hl b{color:var(--text);font-weight:500;margin-left:5px}
+.tk-r{position:relative;min-height:0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel),var(--bg));overflow:hidden}
+.tk-r canvas{position:absolute;inset:34px 0 0 0;width:100%;height:calc(100% - 34px)}
+.tfs{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tfs button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;letter-spacing:.04em}
+.tfs button.on{background:var(--panel2);color:var(--text)}
+.tk-r .cl{position:absolute;top:12px;left:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* 2 – watchlist */
+.wl{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-auto-rows:minmax(0,1fr);overflow-y:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;min-height:100px;min-width:0;cursor:pointer}
+.card .top{display:flex;align-items:center;gap:8px;font-size:13px}
+.card .top img{width:20px;height:20px;border-radius:50%}
+.card .top b{font-weight:600}
+.card .top .c{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap}
+.card .top .sy{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card .p{font-family:'JetBrains Mono',monospace;font-weight:700;margin:8px 0 6px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;transition:color .6s}
+.card .p.fu{color:var(--up);transition:none}.card .p.fd{color:var(--down);transition:none}
+.card canvas{flex:1;width:100%;min-height:28px}
+
+/* 3 – blockchain */
+.bc{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;overflow:hidden}
+.tile .lb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(20px,7vmin,44px);line-height:1.1;white-space:nowrap}
+.tile .v small{font-size:.42em;color:var(--muted);font-weight:500;margin-left:4px}
+.tile .sub{font-size:12px;color:var(--muted)}
+.tile.hero .v{color:var(--accent)}
+.fees{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.fees div{background:var(--panel2);border-radius:9px;padding:6px 2px}
+.fees b{display:block;font-family:'JetBrains Mono',monospace;font-size:clamp(16px,5vmin,28px)}
+.fees span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .6s}
+
+/* 4 – hodiny */
+.clock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.clock .t{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(60px,34vmin,260px);line-height:1;letter-spacing:-.04em}
+.clock .t span{color:var(--muted);font-size:.35em;letter-spacing:0;margin-left:.15em}
+.clock .d{font-size:clamp(14px,5vmin,28px);color:var(--muted)}
+.clock .d::first-letter{text-transform:uppercase}
+.clock .bp{margin-top:18px;display:flex;gap:28px;font-size:clamp(14px,4.5vmin,24px)}
+.clock .bp b{font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700}
+
+/* na výšku */
+@media (orientation:portrait){
+  .tk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .bc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+  .wl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .top .sy{display:none}
+}
+
+/* overlaye */
+.ov{position:fixed;inset:0;z-index:40;display:none}
+.ov.show{display:flex}
+#start{background:radial-gradient(ellipse at center,#0e141c,var(--bg));align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px;cursor:pointer}
+#start h1{margin:0;font-size:clamp(28px,9vmin,56px);letter-spacing:.18em;font-weight:700}
+#start h1 b{color:var(--accent)}
+#start p{margin:0;color:var(--muted);max-width:440px;font-size:14px;line-height:1.5}
+#start .go{margin-top:8px;padding:12px 26px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:700;letter-spacing:.06em}
+
+#alert{background:rgba(0,0,0,.82);align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:24px;cursor:pointer;z-index:45}
+#alert .a1{font-size:clamp(16px,5vmin,28px);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#alert .a2{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(40px,16vmin,120px);line-height:1}
+#alert .a3{font-size:13px;color:var(--muted);margin-top:10px}
+
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:30;background:var(--panel2);border:1px solid var(--line);
+  padding:10px 16px;border-radius:12px;font-size:14px;transition:all .35s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+#settings{background:rgba(0,0,0,.6);justify-content:center;align-items:stretch}
+#settings .sheet{width:100%;max-width:680px;background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);overflow-y:auto;
+  padding:16px max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left));-webkit-user-select:text;user-select:text}
+.sh-h{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-16px;background:var(--panel);padding:6px 0 10px;z-index:2}
+.sh-h h2{margin:0;font-size:18px}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row img{width:22px;height:22px;border-radius:50%}
+.row .g{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 12px;cursor:pointer;font-size:13px}
+.btn.pri{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.star.on{color:var(--accent);border-color:var(--accent)}
+select,input[type=text],input[type=number],input[type=search]{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;min-width:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 12px;cursor:pointer;font-size:13px}
+.seg button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+.addal{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.addal input{flex:1;width:110px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div id="led"></div>
+
+<header id="bar">
+  <span class="title" id="pageTitle">Cena</span>
+  <span id="status" class="poll"><i></i><span id="statusTx">načítám</span></span>
+  <span class="sp"></span>
+  <span id="barClock" class="mono"></span>
+  <button class="icon-btn" id="fsBtn" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="icon-btn" id="setBtn" aria-label="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<main id="pages">
+  <!-- 1: hlavní ticker -->
+  <section class="page" data-title="Cena">
+    <div class="tk">
+      <div class="tk-l">
+        <div class="coinrow">
+          <img id="tkImg" alt="">
+          <span class="nm" id="tkName">—</span>
+          <span class="sy" id="tkSym"></span>
+          <span class="nav"><button id="prevCoin" aria-label="Předchozí">‹</button><button id="nextCoin" aria-label="Další">›</button></span>
+        </div>
+        <div class="bigprice" id="tkPrice">—</div>
+        <div><span class="chg" id="tkChg"></span></div>
+        <div class="hl"><span>24h max<b class="mono" id="tkHi">—</b></span><span>24h min<b class="mono" id="tkLo">—</b></span></div>
+      </div>
+      <div class="tk-r">
+        <span class="cl" id="chartLb">Graf</span>
+        <div class="tfs" id="tfs"><button data-tf="1d">1D</button><button data-tf="1w">1T</button><button data-tf="1m">1M</button></div>
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: watchlist -->
+  <section class="page" data-title="Watchlist"><div class="wl" id="wl"></div></section>
+
+  <!-- 3: Cardano síť -->
+  <section class="page" data-title="Cardano síť">
+    <div class="bc">
+      <div class="tile hero"><span class="lb">Epocha</span><span class="v" id="eNo">—</span>
+        <div><div class="bar"><i id="eBar" style="width:0"></i></div><span class="sub" id="eSub"></span></div></div>
+      <div class="tile"><span class="lb" id="bLb">Výška bloku</span><span class="v" id="bHeight">—</span><span class="sub" id="bSub"></span></div>
+      <div class="tile"><span class="lb">Tržní kapitalizace</span><span class="v" id="mCap">—</span><span class="sub" id="mCapSub"></span></div>
+      <div class="tile"><span class="lb">Objem 24h</span><span class="v" id="vol">—</span><span class="sub" id="athSub"></span></div>
+      <div class="tile"><span class="lb">Transakce v epoše</span><span class="v" id="eTx">—</span><span class="sub" id="eTxSub"></span></div>
+      <div class="tile"><span class="lb" id="stLb">Aktivní stake</span><span class="v" id="stake">—</span><span class="sub" id="stakeSub"></span></div>
+    </div>
+  </section>
+
+  <!-- 4: hodiny -->
+  <section class="page" data-title="Hodiny">
+    <div class="clock">
+      <div class="t" id="cTime">--:--</div>
+      <div class="d" id="cDate"></div>
+      <div class="bp"><span><span class="muted" id="cSym">BTC</span> <b id="cPrice">—</b></span><span><span class="muted" id="cSatsLb">sats</span> <b id="cSats">—</b></span></div>
+    </div>
+  </section>
+</main>
+<div id="dots"></div>
+
+<div class="ov show" id="start">
+  <h1>CRYPTO<b>·</b>DECK</h1>
+  <p>Otoč telefon na šířku a postav ho na stůl. Po spuštění zůstane displej rozsvícený a alerty budou pípat.</p>
+  <span class="go">KLEPNI PRO SPUŠTĚNÍ</span>
+</div>
+
+<div class="ov" id="alert"><div class="a1" id="aT1"></div><div class="a2" id="aT2"></div><div class="a3">klepni pro zavření</div></div>
+<div id="toast"></div>
+
+<div class="ov" id="settings">
+  <div class="sheet">
+    <div class="sh-h"><h2>Nastavení</h2><button class="btn pri" id="setClose">Hotovo</button></div>
+
+    <div class="sec"><h3>Měna</h3><div class="seg" id="curSeg"><button data-v="usd">USD</button><button data-v="eur">EUR</button><button data-v="czk">CZK</button></div></div>
+
+    <div class="sec"><h3>Sledované mince <span class="muted" style="text-transform:none;letter-spacing:0">· ★ = hlavní na první stránce</span></h3>
+      <div id="coinList"></div>
+      <div style="display:flex;gap:6px;margin-top:10px"><input type="search" id="q" placeholder="Hledat minci (např. XRP, Kaspa…)" style="flex:1"></div>
+      <div id="qRes"></div>
+    </div>
+
+    <div class="sec"><h3>Cenové alerty</h3>
+      <div id="alList"></div>
+      <div class="addal">
+        <select id="alCoin"></select>
+        <select id="alDir"><option value="above">stoupne nad</option><option value="below">klesne pod</option></select>
+        <input type="number" id="alPrice" inputmode="decimal" placeholder="cena">
+        <button class="btn pri" id="alAdd">Přidat</button>
+      </div>
+      <p class="note">Alert se spustí jednou (zvuk, vibrace, blikající okraj). Pak ho můžeš znovu aktivovat.</p>
+    </div>
+
+    <div class="sec"><h3>Automatické přepínání stránek</h3><div class="seg" id="rotSeg"><button data-v="0">Vypnuto</button><button data-v="10">10 s</button><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button></div></div>
+
+    <div class="sec"><h3>Zvuky</h3>
+      <label class="row"><input type="checkbox" id="blkSound"><span class="g">Pípnout při začátku nové epochy Cardana</span><button class="btn sm" id="testSnd" type="button">Test</button></label>
+    </div>
+
+    <div class="sec"><h3>Blockfrost klíč (volitelné)</h3>
+      <input type="text" id="bfKey" placeholder="mainnet…" autocomplete="off" spellcheck="false" style="width:100%">
+      <p class="note">Bez klíče ukazuje stránka Cardano síť epochu (počítá se z času) a tržní data. S bezplatným klíčem z blockfrost.io (projekt „Cardano mainnet“) přibude výška bloku, transakce v epoše a aktivní stake. Klíč zůstává jen v tomto telefonu.</p>
+    </div>
+
+    <div class="sec"><h3>O aplikaci</h3>
+      <p class="note">Živé ceny: Binance WebSocket (u párů s USDT), ostatní CoinGecko každou minutu. Data o síti Cardano: Blockfrost. Nastavení se ukládá jen v tomto telefonu.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CG='https://api.coingecko.com/api/v3', BN='https://api.binance.com', BF='https://cardano-mainnet.blockfrost.io/api/v0';
+const UP='#22c55e', DOWN='#ef4444';
+const LS='cryptodeck.v2';
+const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,blockSound:true,alerts:[],tf:'1d',bfKey:''};
+// Shelley: epocha 208 začala 29. 7. 2020 21:44:51 UTC (slot 4 492 800), epocha = 432 000 s
+const SH_T=1596059091, SH_SLOT=4492800, SH_EP=208, EP_LEN=432000;
+const TF={'1d':{bi:'15m',bl:96,cg:1,lb:'24 hodin'},'1w':{bi:'1h',bl:168,cg:7,lb:'7 dní'},'1m':{bi:'4h',bl:180,cg:30,lb:'30 dní'}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.coins)&&s.coins.length)return{...DEF,...s};}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+
+const M={};          // data mincí podle CoinGecko id
+let rate=1;          // přepočet USDT -> zvolená měna
+let chart=null;      // {id,tf,pts:[[t,v]]}
+let chain={};
+let lastOk=0, wsLive=false;
+
+/* ---------- formátování ---------- */
+function fmtP(v,cur=S.cur){
+  if(v==null||!isFinite(v))return '—';
+  const a=Math.abs(v), d=a>=1000?0:a>=10?2:a>=1?3:a>=0.01?4:6;
+  return new Intl.NumberFormat(cur==='usd'?'en-US':'cs-CZ',{style:'currency',currency:cur.toUpperCase(),minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+}
+const fmtN=(v,d=0)=>v==null||!isFinite(v)?'—':new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const fmtPct=v=>v==null||!isFinite(v)?'—':(v>=0?'▲ +':'▼ ')+v.toFixed(2).replace('.',',')+' %';
+const cls=v=>v==null?'':v>=0?'up':'down';
+
+/* přizpůsobí velikost písma šířce kontejneru */
+function fit(el,max,min=14){
+  el.style.fontSize=max+'px';
+  const w=el.clientWidth; if(!w)return;
+  if(el.scrollWidth>w){el.style.fontSize=Math.max(min,Math.floor(max*w/el.scrollWidth*0.98))+'px'}
+}
+
+async function getJ(url,ms=12000,headers){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal,headers});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  finally{clearTimeout(t)}
+}
+
+/* ---------- CoinGecko ---------- */
+async function loadMarkets(){
+  try{
+    const ids=S.coins.join(',');
+    const [m,fx]=await Promise.all([
+      getJ(`${CG}/coins/markets?vs_currency=${S.cur}&ids=${encodeURIComponent(ids)}&sparkline=true&price_change_percentage=24h`),
+      S.cur==='usd'?null:getJ(`${CG}/simple/price?ids=tether&vs_currencies=${S.cur}`)
+    ]);
+    if(S.cur==='usd')rate=1;else if(fx?.tether?.[S.cur])rate=fx.tether[S.cur];
+    for(const c of m){
+      const o=M[c.id]||(M[c.id]={id:c.id});
+      Object.assign(o,{symbol:(c.symbol||'').toUpperCase(),name:c.name,image:c.image,spark:c.sparkline_in_7d?.price||[],cg:c.current_price,
+        mcap:c.market_cap,rank:c.market_cap_rank,vol:c.total_volume,ath:c.ath,athPct:c.ath_change_percentage,circ:c.circulating_supply});
+      if(!o.live){const prev=o.price;o.price=c.current_price;o.ch24=c.price_change_percentage_24h;o.high=c.high_24h;o.low=c.low_24h;if(prev!=null)flash(o,prev)}
+    }
+    lastOk=Date.now(); updStatus(); scheduleRender(true); checkAlerts(); renderChain();
+    return true;
+  }catch(e){updStatus(true);return false}
+}
+
+/* ---------- Binance živé ceny ---------- */
+let ws=null, wsTimer=null, wsRetry=0, wsPairs=[];
+async function setupBinance(){
+  if(ws){ws.onclose=null;try{ws.close()}catch(e){}ws=null}
+  clearTimeout(wsTimer); wsLive=false;
+  for(const o of Object.values(M))o.live=false;
+  const pairs=[];
+  await Promise.all(S.coins.map(async id=>{
+    const o=M[id]; if(!o||!o.symbol){return}
+    o.bin=null;
+    if(['USDT','USDC','DAI','FDUSD'].includes(o.symbol))return;
+    const sym=o.symbol+'USDT';
+    try{
+      const t=await getJ(`${BN}/api/v3/ticker/price?symbol=${sym}`,8000);
+      const bp=+t.price*rate;
+      // ochrana proti stejné zkratce u jiné mince
+      if(o.cg&&Math.abs(bp/o.cg-1)>0.1)return;
+      o.bin=sym; pairs.push(sym);
+    }catch(e){}
+  }));
+  wsPairs=pairs;
+  if(pairs.length)connectWS();
+  updStatus();
+}
+function connectWS(){
+  const url='wss://stream.binance.com:9443/stream?streams='+wsPairs.map(p=>p.toLowerCase()+'@miniTicker').join('/');
+  try{ws=new WebSocket(url)}catch(e){return}
+  ws.onopen=()=>{wsRetry=0;wsLive=true;updStatus()};
+  ws.onmessage=e=>{
+    let d;try{d=JSON.parse(e.data).data}catch(_){return}
+    if(!d||!d.s)return;
+    const o=Object.values(M).find(x=>x.bin===d.s); if(!o)return;
+    const c=+d.c, op=+d.o, prev=o.price;
+    o.live=true; o.price=c*rate; o.ch24=op?(c-op)/op*100:o.ch24; o.high=+d.h*rate; o.low=+d.l*rate;
+    lastOk=Date.now();
+    if(chart&&chart.id===o.id&&chart.pts.length){chart.pts[chart.pts.length-1][1]=o.price}
+    flash(o,prev); scheduleRender(); checkAlerts();
+  };
+  ws.onclose=()=>{wsLive=false;for(const o of Object.values(M))o.live=false;updStatus();
+    wsTimer=setTimeout(connectWS,Math.min(30000,1000*2**wsRetry++))};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+
+/* ---------- graf ---------- */
+async function loadChart(){
+  const o=M[S.main]; if(!o)return;
+  const tf=TF[S.tf];
+  try{
+    let pts;
+    if(o.bin){
+      const k=await getJ(`${BN}/api/v3/klines?symbol=${o.bin}&interval=${tf.bi}&limit=${tf.bl}`);
+      pts=k.map(r=>[r[0],+r[4]*rate]);
+    }else{
+      const d=await getJ(`${CG}/coins/${encodeURIComponent(o.id)}/market_chart?vs_currency=${S.cur}&days=${tf.cg}`);
+      pts=d.prices;
+    }
+    if(o.price!=null&&pts.length)pts[pts.length-1][1]=o.price;
+    chart={id:o.id,tf:S.tf,pts}; drawMain();
+  }catch(e){}
+}
+
+function draw(cv,vals,big){
+  const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1, w=r.width, h=r.height;
+  if(!w||!h)return;
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+  if(!vals||vals.length<2)return;
+  let mn=Infinity,mx=-Infinity,imn=0,imx=0;
+  vals.forEach((v,i)=>{if(v<mn){mn=v;imn=i}if(v>mx){mx=v;imx=i}});
+  if(mx===mn){mx+=1;mn-=1}
+  const pt=big?22:3, pb=big?24:3, pr=big?10:0;
+  const X=i=>i/(vals.length-1)*(w-pr), Y=v=>pt+(1-(v-mn)/(mx-mn))*(h-pt-pb);
+  const col=vals[vals.length-1]>=vals[0]?UP:DOWN;
+  if(big){
+    g.strokeStyle='#1b222c';g.lineWidth=1;g.setLineDash([3,5]);
+    for(let k=0;k<=3;k++){const y=Math.round(pt+k*(h-pt-pb)/3)+.5;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+    g.setLineDash([]);
+  }
+  g.beginPath(); vals.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));
+  const line=new Path2D(); vals.forEach((v,i)=>i?line.lineTo(X(i),Y(v)):line.moveTo(X(i),Y(v)));
+  g.lineTo(X(vals.length-1),h); g.lineTo(0,h); g.closePath();
+  const gr=g.createLinearGradient(0,pt,0,h); gr.addColorStop(0,col+(big?'38':'30')); gr.addColorStop(1,col+'00');
+  g.fillStyle=gr; g.fill();
+  g.strokeStyle=col; g.lineWidth=big?2:1.5; g.lineJoin='round'; g.stroke(line);
+  if(big){
+    const lx=X(vals.length-1), ly=Y(vals[vals.length-1]);
+    g.fillStyle=col+'40';g.beginPath();g.arc(lx,ly,7,0,7);g.fill();
+    g.fillStyle=col;g.beginPath();g.arc(lx,ly,3.5,0,7);g.fill();
+    g.font='500 11px "JetBrains Mono",monospace'; g.fillStyle='#7a8592';
+    const lab=(i,v,y,base)=>{const t=fmtP(v);const tw=g.measureText(t).width;let x=X(i)-tw/2;x=Math.max(6,Math.min(w-tw-6,x));g.textBaseline=base;g.fillText(t,x,y)};
+    lab(imx,mx,Y(mx)-6,'bottom'); lab(imn,mn,Y(mn)+6,'top');
+  }
+}
+function drawMain(){
+  const o=M[S.main];
+  $('#chartLb').textContent=TF[S.tf].lb;
+  if(chart&&chart.id===S.main&&chart.tf===S.tf)draw($('#chart'),chart.pts.map(p=>p[1]),true);
+  else draw($('#chart'),o?.spark,true);
+}
+
+/* ---------- vykreslení ---------- */
+let rq=0, rqFull=false;
+function scheduleRender(full){rqFull=rqFull||!!full;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderTicker();renderWatch(rqFull);renderClockPrice();if(rqFull)drawMain();rqFull=false})}
+
+function renderTicker(){
+  const o=M[S.main]; if(!o)return;
+  if($('#tkImg').getAttribute('src')!==o.image&&o.image)$('#tkImg').src=o.image;
+  $('#tkName').textContent=o.name||o.id; $('#tkSym').textContent=o.symbol||'';
+  const p=$('#tkPrice'); const txt=fmtP(o.price);
+  if(p.textContent!==txt){p.textContent=txt;fitBig()}
+  const c=$('#tkChg'); c.className='chg '+cls(o.ch24); c.innerHTML=`<span class="pill">${fmtPct(o.ch24)}</span><span class="muted" style="font-size:.6em;font-weight:500">24h</span>`;
+  $('#tkHi').textContent=fmtP(o.high); $('#tkLo').textContent=fmtP(o.low);
+}
+function fitBig(){const p=$('#tkPrice');const vm=Math.min(innerWidth,innerHeight);fit(p,Math.min(150,vm*(innerWidth>innerHeight?0.2:0.16)),20)}
+
+let wlKey='';
+function renderWatch(full){
+  const el=$('#wl'), key=S.coins.join(',')+S.cur;
+  if(key!==wlKey){
+    wlKey=key;
+    el.innerHTML=S.coins.map(id=>`<div class="card" data-id="${esc(id)}"><div class="top"><img alt=""><b></b><span class="muted sy"></span><span class="c"></span></div><div class="p">—</div><canvas></canvas></div>`).join('');
+    full=true;
+  }
+  for(const card of el.children){
+    const o=M[card.dataset.id]; if(!o)continue;
+    const img=card.querySelector('img'); if(o.image&&img.getAttribute('src')!==o.image)img.src=o.image;
+    card.querySelector('b').textContent=o.symbol||o.id;
+    card.querySelector('.sy').textContent=o.name&&o.name.length<14?o.name:'';
+    const c=card.querySelector('.c'); c.className='c '+cls(o.ch24); c.textContent=fmtPct(o.ch24);
+    const p=card.querySelector('.p'), t=fmtP(o.price);
+    if(p.textContent!==t||full){p.textContent=t;fit(p,Math.min(40,Math.min(innerWidth,innerHeight)*0.09),14)}
+    if(full)draw(card.querySelector('canvas'),o.spark,false);
+  }
+}
+function flash(o,prev){
+  if(prev==null||o.price==null||o.price===prev)return;
+  const k=o.price>prev?'fu':'fd';
+  const els=[];
+  if(o.id===S.main)els.push($('#tkPrice'));
+  const card=$(`#wl .card[data-id="${CSS.escape(o.id)}"] .p`); if(card)els.push(card);
+  for(const e of els){e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(k);setTimeout(()=>e.classList.remove(k),350)}
+}
+
+const fmtC=v=>v==null||!isFinite(v)?'—':new Intl.NumberFormat('cs-CZ',{notation:'compact',maximumFractionDigits:2}).format(v);
+const fmtCP=v=>v==null||!isFinite(v)?'—':new Intl.NumberFormat(S.cur==='usd'?'en-US':'cs-CZ',{style:'currency',currency:S.cur.toUpperCase(),notation:'compact',maximumFractionDigits:2}).format(v);
+function epochNow(){
+  const el=Date.now()/1000-SH_T, into=el%EP_LEN;
+  return {no:SH_EP+Math.floor(el/EP_LEN),into,left:EP_LEN-into,pct:into/EP_LEN*100,slot:SH_SLOT+Math.floor(el)};
+}
+function dur(s){s=Math.max(0,Math.floor(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} d ${h} h`:h?`${h} h ${m} min`:`${m} min`}
+let lastEpoch=0;
+function renderChain(){
+  const e=epochNow(), c=chain, a=M.cardano;
+  if(lastEpoch&&e.no>lastEpoch)newEpoch(e.no);
+  lastEpoch=e.no;
+  $('#eNo').textContent=e.no;
+  $('#eBar').style.width=e.pct.toFixed(2)+'%';
+  $('#eSub').textContent=`${e.pct.toFixed(1).replace('.',',')} % · konec za ${dur(e.left)}`;
+  if(c.block){
+    const ago=Math.max(0,Math.round(Date.now()/1000-c.block.time));
+    $('#bLb').textContent='Výška bloku'; $('#bHeight').textContent=fmtN(c.block.height);
+    $('#bSub').textContent=`před ${ago} s · ${c.block.tx_count} tx · ${fmtN(c.block.size/1024,1)} kB`;
+  }else{
+    $('#bLb').textContent='Slot'; $('#bHeight').textContent=fmtN(e.slot);
+    $('#bSub').textContent=S.bfKey?(c.bfErr||'načítám Blockfrost…'):'výška bloku s klíčem Blockfrost';
+  }
+  if(a){
+    $('#mCap').textContent=fmtCP(a.mcap);
+    $('#mCapSub').textContent=(a.rank?`#${a.rank} · `:'')+`v oběhu ${fmtC(a.circ)} ADA`;
+    $('#vol').textContent=fmtCP(a.vol);
+    $('#athSub').innerHTML=a.ath?`ATH ${fmtP(a.ath)} · <span class="down">${a.athPct.toFixed(0)} %</span>`:'';
+  }
+  if(c.epoch){
+    $('#eTx').textContent=fmtC(c.epoch.tx_count);
+    $('#eTxSub').textContent=`${fmtN(c.epoch.block_count)} bloků · poplatky ${fmtN(+c.epoch.fees/1e6)} ADA`;
+  }else{$('#eTx').textContent='—';$('#eTxSub').textContent=S.bfKey?'':'vyžaduje klíč Blockfrost'}
+  if(c.net?.stake?.active){
+    const act=+c.net.stake.active/1e6, circ=+c.net.supply.circulating/1e6;
+    $('#stLb').textContent='Aktivní stake'; $('#stake').innerHTML=fmtC(act)+'<small>ADA</small>';
+    $('#stakeSub').textContent=`${(act/circ*100).toFixed(1).replace('.',',')} % oběhu · treasury ${fmtC(+c.net.supply.treasury/1e6)} ADA`;
+  }else if(a){
+    $('#stLb').textContent='Celková nabídka'; $('#stake').innerHTML='45<small>mld. ADA</small>';
+    $('#stakeSub').textContent=`v oběhu ${(a.circ/45e9*100).toFixed(1).replace('.',',')} %`;
+  }
+}
+
+function renderClock(){
+  const d=new Date(), hh=String(d.getHours()).padStart(2,'0'), mm=String(d.getMinutes()).padStart(2,'0'), ss=String(d.getSeconds()).padStart(2,'0');
+  $('#cTime').innerHTML=`${hh}:${mm}<span>${ss}</span>`;
+  $('#cDate').textContent=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#barClock').textContent=`${hh}:${mm}`;
+}
+function renderClockPrice(){
+  const o=M[S.main]; if(!o)return;
+  $('#cSym').textContent=o.symbol||''; $('#cPrice').textContent=fmtP(o.price);
+  const u=S.cur==='czk'?'Kč':S.cur==='eur'?'€':'$';
+  if(o.price){$('#cSatsLb').textContent=`${o.symbol} za 1 ${u}`;$('#cSats').textContent=fmtN(1/o.price,1/o.price>=100?0:2)}
+  else{$('#cSatsLb').textContent='';$('#cSats').textContent=''}
+}
+
+function updStatus(err){
+  const st=$('#status'), tx=$('#statusTx');
+  const stale=Date.now()-lastOk>180000;
+  if(wsLive&&!stale){st.className='live';tx.textContent='live'}
+  else if(lastOk&&!stale&&!err){st.className='poll';tx.textContent='aktualizace 1 min'}
+  else if(lastOk&&!stale){st.className='poll';tx.textContent='zpoždění'}
+  else{st.className='off';tx.textContent=navigator.onLine?'bez dat':'offline'}
+}
+
+/* ---------- Blockfrost (Cardano) ---------- */
+const bf=p=>getJ(BF+p,12000,{project_id:S.bfKey.trim()});
+function bfFail(e){chain.bfErr=/40[23]/.test(e.message)?'neplatný klíč Blockfrost':/429/.test(e.message)?'limit Blockfrost, zkusím později':'Blockfrost nedostupný';renderChain()}
+async function loadBlock(){
+  if(!S.bfKey.trim())return;
+  try{chain.block=await bf('/blocks/latest');chain.bfErr='';renderChain()}catch(e){bfFail(e)}
+}
+async function loadNet(){
+  if(!S.bfKey.trim())return;
+  try{const [ep,net]=await Promise.all([bf('/epochs/latest'),bf('/network')]);chain.epoch=ep;chain.net=net;chain.bfErr='';renderChain()}catch(e){bfFail(e)}
+}
+function resetChain(){chain={};renderChain();loadBlock();loadNet()}
+
+/* ---------- zvuk, alerty ---------- */
+let ac=null;
+function unlockAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function beep(seq,vol=.35){
+  if(!ac)return; let t=ac.currentTime+.02;
+  for(const [f,d] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03);t+=d+.04}
+}
+function led(color,mode){const l=$('#led');document.documentElement.style.setProperty('--glow',color);l.className='';void l.offsetWidth;l.className=mode}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),4500)}
+
+function newEpoch(n){
+  toast(`₳ Začala epocha ${n}`);
+  led('#3b82f6','pulse');
+  if(S.blockSound)beep([[660,.12],[990,.22]],.25);
+  setTimeout(loadNet,60000);
+}
+let alertLoop=null;
+function fireAlert(title,price,up){
+  $('#aT1').textContent=title; $('#aT2').textContent=price; $('#aT2').className='a2 '+(up?'up':'down');
+  $('#alert').classList.add('show'); led(up?UP:DOWN,'on');
+  const seq=up?[[880,.14],[1175,.14],[1568,.3]]:[[1568,.14],[1175,.14],[880,.3]];
+  let n=0; beep(seq); clearInterval(alertLoop); alertLoop=setInterval(()=>{if(++n>=4)clearInterval(alertLoop);beep(seq)},1600);
+  try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}
+}
+$('#alert').addEventListener('click',()=>{$('#alert').classList.remove('show');$('#led').className='';clearInterval(alertLoop)});
+function checkAlerts(){
+  let ch=false;
+  for(const a of S.alerts){
+    if(a.fired||a.cur!==S.cur)continue;
+    const o=M[a.coin]; if(!o||o.price==null)continue;
+    if((a.dir==='above'&&o.price>=a.price)||(a.dir==='below'&&o.price<=a.price)){
+      a.fired=true; ch=true;
+      fireAlert(`${o.symbol} ${a.dir==='above'?'nad':'pod'} ${fmtP(a.price,a.cur)}`,fmtP(o.price),a.dir==='above');
+    }
+  }
+  if(ch){save();if($('#settings').classList.contains('show'))renderAlerts()}
+}
+
+/* ---------- stránky ---------- */
+const pages=$('#pages'), pageEls=[...document.querySelectorAll('.page')];
+$('#dots').innerHTML=pageEls.map(()=>'<i></i>').join('');
+let cur=0, lastTouch=0, lastSwitch=Date.now();
+function curPage(){return Math.round(pages.scrollLeft/pages.clientWidth)}
+function onPage(){
+  const i=curPage(); if(i===cur&&$('#dots i.on'))return; cur=i;
+  [...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  $('#pageTitle').textContent=pageEls[i]?.dataset.title||'';
+  lastSwitch=Date.now();
+}
+pages.addEventListener('scroll',()=>requestAnimationFrame(onPage),{passive:true});
+function goPage(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior:smooth?'smooth':'auto'})}
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now()},{passive:true}));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')goPage(Math.min(pageEls.length-1,cur+1));if(e.key==='ArrowLeft')goPage(Math.max(0,cur-1))});
+
+let rzT;
+addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{goPage(cur,false);fitBig();scheduleRender(true)},120)});
+
+/* ---------- ovládání ---------- */
+function setMain(id){S.main=id;save();chart=null;scheduleRender(true);loadChart()}
+$('#prevCoin').onclick=()=>{const i=S.coins.indexOf(S.main);setMain(S.coins[(i-1+S.coins.length)%S.coins.length])};
+$('#nextCoin').onclick=()=>{const i=S.coins.indexOf(S.main);setMain(S.coins[(i+1)%S.coins.length])};
+$('#tfs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tf=b.dataset.tf;save();markTf();drawMain();loadChart()});
+function markTf(){for(const b of $('#tfs').children)b.classList.toggle('on',b.dataset.tf===S.tf)}
+$('#wl').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;setMain(c.dataset.id);goPage(0)});
+
+let wakeLock=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wakeLock=await navigator.wakeLock.request('screen')}}catch(e){}}
+function goFull(){const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}}
+$('#fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFull()};
+$('#start').addEventListener('click',()=>{unlockAudio();keepAwake();goFull();$('#start').classList.remove('show')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();refreshAll()}});
+addEventListener('online',refreshAll);
+
+/* ---------- nastavení ---------- */
+let snap='';
+$('#setBtn').onclick=()=>{snap=S.coins.join(',')+'|'+S.cur;renderSettings();$('#settings').classList.add('show')};
+$('#setClose').onclick=()=>{
+  $('#settings').classList.remove('show'); save();
+  if(S.coins.join(',')+'|'+S.cur!==snap)fullReload(); else scheduleRender(true);
+};
+function seg(el,val,onSet){for(const b of el.children)b.classList.toggle('on',b.dataset.v===String(val));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;onSet(b.dataset.v);for(const x of el.children)x.classList.toggle('on',x===b)}}
+function renderSettings(){
+  seg($('#curSeg'),S.cur,v=>{S.cur=v});
+  seg($('#rotSeg'),S.rotate,v=>{S.rotate=+v});
+  $('#blkSound').checked=S.blockSound; $('#blkSound').onchange=e=>{S.blockSound=e.target.checked;save()};
+  $('#bfKey').value=S.bfKey||''; $('#bfKey').onchange=e=>{S.bfKey=e.target.value.trim();save();resetChain()};
+  renderCoins(); renderAlerts();
+}
+$('#testSnd').onclick=()=>{unlockAudio();beep([[660,.12],[990,.22]],.25)};
+function renderCoins(){
+  $('#coinList').innerHTML=S.coins.map((id,i)=>{const o=M[id]||{};return `<div class="row" data-id="${esc(id)}">
+    ${o.image?`<img src="${esc(o.image)}" alt="">`:'<span style="width:22px"></span>'}
+    <span class="g"><b>${esc(o.symbol||id)}</b> <span class="muted">${esc(o.name||'')}</span></span>
+    <button class="btn sm" data-a="up" ${i===0?'disabled':''} aria-label="Posunout výš">↑</button>
+    <button class="btn sm star ${S.main===id?'on':''}" data-a="main" aria-label="Hlavní">★</button>
+    <button class="btn sm" data-a="del" ${S.coins.length<2?'disabled':''} aria-label="Odebrat">✕</button></div>`}).join('');
+  $('#alCoin').innerHTML=S.coins.map(id=>`<option value="${esc(id)}">${esc(M[id]?.symbol||id)}</option>`).join('');
+}
+$('#coinList').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return; const id=b.closest('.row').dataset.id, i=S.coins.indexOf(id);
+  if(b.dataset.a==='main'){S.main=id;chart=null}
+  if(b.dataset.a==='del'&&S.coins.length>1){S.coins.splice(i,1);if(S.main===id)S.main=S.coins[0];S.alerts=S.alerts.filter(a=>a.coin!==id)}
+  if(b.dataset.a==='up'&&i>0){[S.coins[i-1],S.coins[i]]=[S.coins[i],S.coins[i-1]]}
+  save(); renderCoins(); renderAlerts();
+});
+let qT;
+$('#q').addEventListener('input',e=>{clearTimeout(qT);const q=e.target.value.trim();if(q.length<2){$('#qRes').innerHTML='';return}
+  qT=setTimeout(async()=>{try{const d=await getJ(`${CG}/search?query=${encodeURIComponent(q)}`);
+    $('#qRes').innerHTML=(d.coins||[]).slice(0,8).map(c=>`<div class="row"><img src="${esc(c.thumb)}" alt=""><span class="g"><b>${esc(c.symbol)}</b> <span class="muted">${esc(c.name)}${c.market_cap_rank?' · #'+c.market_cap_rank:''}</span></span>
+      ${S.coins.includes(c.id)?'<span class="muted" style="font-size:12px">přidáno</span>':`<button class="btn sm" data-add="${esc(c.id)}">Přidat</button>`}</div>`).join('')||'<p class="note">Nic nenalezeno.</p>';
+  }catch(err){$('#qRes').innerHTML='<p class="note">Vyhledávání teď nejde (limit CoinGecko?), zkus to za chvíli.</p>'}},400)});
+$('#qRes').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;
+  if(!S.coins.includes(id)){S.coins.push(id);M[id]=M[id]||{id,symbol:b.closest('.row').querySelector('b').textContent.toUpperCase(),image:b.closest('.row').querySelector('img').src,name:''}}
+  save();renderCoins();b.outerHTML='<span class="muted" style="font-size:12px">přidáno</span>'});
+function renderAlerts(){
+  $('#alList').innerHTML=S.alerts.length?S.alerts.map((a,i)=>`<div class="row"><span class="g"><b>${esc(M[a.coin]?.symbol||a.coin)}</b> ${a.dir==='above'?'▲ nad':'▼ pod'} <span class="mono">${fmtP(a.price,a.cur)}</span>
+    ${a.fired?' <span class="muted">· spuštěno</span>':''}${a.cur!==S.cur?' <span class="muted">· jiná měna</span>':''}</span>
+    ${a.fired?`<button class="btn sm" data-re="${i}">Znovu</button>`:''}<button class="btn sm" data-rm="${i}">✕</button></div>`).join(''):'<p class="note">Zatím žádné alerty.</p>';
+  const o=M[$('#alCoin').value]; $('#alPrice').placeholder=o?.price?'teď '+fmtP(o.price):'cena';
+}
+$('#alCoin').onchange=renderAlerts;
+$('#alList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm!=null)S.alerts.splice(+b.dataset.rm,1);
+  if(b.dataset.re!=null)S.alerts[+b.dataset.re].fired=false;
+  save();renderAlerts()});
+$('#alAdd').onclick=()=>{const p=parseFloat(String($('#alPrice').value).replace(',','.'));if(!(p>0))return;
+  S.alerts.push({coin:$('#alCoin').value,dir:$('#alDir').value,price:p,cur:S.cur,fired:false});$('#alPrice').value='';unlockAudio();save();renderAlerts()};
+
+/* ---------- smyčky ---------- */
+async function fullReload(){
+  for(const k of Object.keys(M))if(!S.coins.includes(k))delete M[k];
+  for(const o of Object.values(M)){o.live=false;o.price=null}
+  chart=null; wlKey=''; scheduleRender(true);
+  await loadMarkets(); await setupBinance(); loadChart();
+}
+let lastRefresh=0;
+function refreshAll(){if(Date.now()-lastRefresh<10000)return;lastRefresh=Date.now();loadMarkets();loadBlock();loadNet();loadChart();if(!ws||ws.readyState>1)setupBinance()}
+
+setInterval(renderClock,1000);
+setInterval(()=>{updStatus();renderChain();
+  if(S.rotate&&Date.now()-lastSwitch>=S.rotate*1000&&Date.now()-lastTouch>30000&&!document.querySelector('.ov.show:not(#start)')){goPage((cur+1)%pageEls.length);lastSwitch=Date.now()}},1000);
+setInterval(loadMarkets,60000);
+setInterval(loadBlock,20000);
+setInterval(loadNet,600000);
+setInterval(loadChart,300000);
+
+(async function init(){
+  renderClock(); markTf(); onPage();
+  renderChain(); loadBlock(); loadNet();
+  const ok=await loadMarkets();
+  if(!ok)setTimeout(loadMarkets,8000);
+  await setupBinance(); loadChart();
+})();
+
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

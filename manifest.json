@@ -1,0 +1,14 @@
+{
+  "name": "Crypto Deck",
+  "short_name": "Crypto Deck",
+  "description": "Stolní displej s cenami kryptoměn a daty o bitcoinové síti",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#06080b",
+  "theme_color": "#06080b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
