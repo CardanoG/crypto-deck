@@ -157,6 +157,148 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 .addal{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .addal input{flex:1;width:110px}
 .note{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- widgety: společné ---------- */
+.page[hidden]{display:none!important}
+.wbody{flex:1;min-height:0;display:flex;flex-direction:column}
+.wbody[hidden],.wempty[hidden]{display:none}
+.wempty{flex:1;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:16px;line-height:1.5;padding:20px}
+.wempty b{display:block;color:var(--text);font-size:20px;font-weight:600;margin-bottom:4px}
+.wmsg{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:15px;max-width:58%;text-align:right;font-size:10px;line-height:12px;color:var(--muted);pointer-events:none}
+.wmsg:empty{display:none}
+.wmsg.err{color:#f59e0b}
+.pill2{display:inline-block;padding:2px 9px;border-radius:7px;font-size:12px;font-weight:600;background:color-mix(in srgb,currentColor 16%,transparent);white-space:nowrap}
+.tile .mono.big{font-weight:700}
+.cl2{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+
+/* počasí */
+.wx{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"now hrs" "now day"}
+.wx-now{grid-area:now;gap:4px}.wx-h{grid-area:hrs}.wx-d{grid-area:day}
+.wx-now .tp{display:flex;align-items:center;gap:10px}
+.wx-now .t{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(48px,19vmin,108px);line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.wx-now .ic svg{width:clamp(48px,17vmin,92px);height:auto;display:block}
+.wx-now .ds{font-size:clamp(16px,5.2vmin,26px);font-weight:600;line-height:1.15}
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wf div{background:var(--panel2);border-radius:9px;padding:6px 8px;min-width:0}
+.wf span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wf b{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,4.2vmin,19px);white-space:nowrap}
+.hrs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;align-items:center;text-align:center}
+.hc{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
+.hc svg{width:clamp(22px,6.4vmin,34px);height:auto}
+.hc b{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,3.3vmin,15px);color:var(--text)}
+.hc i{font-style:normal;color:#5b9bff;font-size:10px;min-height:12px}
+.dys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}
+.dc{background:var(--panel2);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;font-size:12px;color:var(--muted)}
+.dc svg{width:clamp(26px,8vmin,40px);height:auto}
+.dc b{font-family:'JetBrains Mono',monospace;font-size:clamp(13px,4vmin,18px);color:var(--text)}
+.dc .mn{font-family:'JetBrains Mono',monospace}
+.dc .pp{color:#5b9bff;font-size:10px;min-height:12px}
+
+/* svátek */
+.ndp{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "a c"}
+.ndp .a{grid-area:a;justify-content:center;gap:12px;padding:18px 24px}.ndp .b{grid-area:b;justify-content:center;gap:6px}.ndp .c{grid-area:c;justify-content:center;gap:6px}
+.nd-name{font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden}
+.ndp .a .nd-name{font-size:110px;color:var(--text)}
+.ndp .b .nd-name,.ndp .c .nd-name{font-size:38px}
+.nd-date{font-size:clamp(15px,5vmin,26px);color:var(--muted)}
+.ndp .sm .nd-date{font-size:13px}
+
+/* formule 1 */
+.f1{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f1 .tile{justify-content:flex-start;gap:5px}
+.f1-gp{font-size:clamp(22px,7vmin,34px);font-weight:700;line-height:1.1}
+.f1-loc{font-size:13px;color:var(--muted);line-height:1.3}
+.f1-cd{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(26px,8.5vmin,44px);color:var(--accent);line-height:1.1;white-space:nowrap}
+.f1-ses{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;font-size:13px;color:var(--muted);margin-top:4px}
+.f1-ses .nx{color:var(--text);font-weight:600}
+.f1-ses .nx.r{color:var(--accent)}
+.f1-ch{font-size:clamp(22px,7vmin,34px);font-weight:700;color:#fbbf24;line-height:1.1}
+.frs{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);margin-top:2px}
+.fr{display:grid;grid-template-columns:20px 42px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;border-bottom:1px solid var(--line);min-height:0}
+.fr:last-child{border-bottom:0}
+.fr .p{color:var(--muted);text-align:right}
+.fr .cd{font-family:'JetBrains Mono',monospace;font-weight:700}
+.fr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .nm small{color:var(--muted);font-size:.85em;margin-left:6px}
+.fr .pt{font-family:'JetBrains Mono',monospace;font-weight:700}
+.fr.ch{color:#fbbf24}.fr.ch .p{color:#fbbf24}
+
+/* ISS */
+.iss{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) clamp(190px,27vw,250px)}
+.iss-map{position:relative;padding:0;border-radius:14px;overflow:hidden}
+.iss-map canvas{position:absolute;inset:0;width:100%;height:100%}
+.iss-t{display:grid;gap:8px;grid-template-rows:repeat(4,minmax(0,1fr));min-height:0}
+.iss-t .tile{padding:8px 12px;gap:2px}
+.iss-t .v{font-size:clamp(17px,5.2vmin,28px)}
+.iss-t .v.two{font-size:clamp(15px,4.4vmin,22px);line-height:1.25;white-space:normal}
+
+/* SpaceX */
+.sxp{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sxp .tile{justify-content:flex-start;gap:6px}
+.sx-name{font-size:clamp(22px,7vmin,34px);font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden}
+.sx-sub{font-size:13px;color:var(--muted);line-height:1.35}
+.sx-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin-top:auto}
+.sx-cd div{background:var(--panel2);border-radius:10px;padding:6px 2px}
+.sx-cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:clamp(26px,9.5vmin,52px);line-height:1.1}
+.sx-cd span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sx-st{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.sx-img{width:100%;flex:none;height:34%;min-height:60px;object-fit:cover;border-radius:10px;opacity:.88}
+.sx-desc{font-size:13px;color:var(--muted);line-height:1.45;-webkit-line-clamp:6}
+.sx-more{font-size:12px;color:var(--muted);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-more b{color:var(--text);font-weight:500}
+
+/* NASA snímek dne */
+.apg{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) clamp(190px,28vw,250px)}
+.ap-img{position:relative;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;min-height:0}
+.ap-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.ap-cap{justify-content:flex-start;gap:8px}
+.ap-t{font-size:clamp(17px,5vmin,24px);font-weight:700;line-height:1.2;-webkit-line-clamp:5}
+.ap-c{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* kurzy */
+.fxg{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.fx-t{gap:2px;justify-content:flex-start}
+.fx-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fx-v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(24px,8.4vmin,44px);line-height:1.15;white-space:nowrap}
+.fx-t canvas{flex:1;min-height:20px;max-height:130px;height:0;width:100%;margin-top:4px}
+
+/* zajímavost */
+.fcp .fc-card{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel),var(--bg));padding:14px 22px 12px;position:relative}
+.fc-h{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fc-b{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:6px 0}
+.fc-b div{font-weight:600;line-height:1.25;max-width:100%}
+.fc-f{font-size:11px;color:var(--muted);text-align:center}
+
+/* hodiny: svátek */
+.clock .cnd{font-size:clamp(13px,4.2vmin,22px);color:var(--muted);margin-top:2px}
+.clock .cnd:empty{display:none}
+.clock .cnd b{color:var(--accent);font-weight:600}
+
+@media (orientation:portrait){
+  .wx{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"now" "hrs" "day"}
+  .wx-now{gap:8px}
+  .hrs{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:12px;padding:6px 0}
+  .dys{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
+  .dc{flex-direction:row;padding:0 12px;gap:10px;font-size:14px}
+  .dc .dw{flex:1;text-align:left;color:var(--text)}
+  .dc .pp{min-width:34px;text-align:right}
+  .dc svg{width:34px}
+  .dc b{order:4;min-width:34px;text-align:right}.dc .mn{order:5;min-width:34px;text-align:right}
+  .ndp{grid-template-columns:1fr;grid-template-rows:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a" "b" "c"}
+  .ndp .a .nd-name{font-size:80px}
+  .f1{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .iss{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .iss-map{aspect-ratio:2/1.04}
+  .clock .t{font-size:clamp(60px,21vw,260px)}
+  .iss-t{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .iss-t .tile{justify-content:center;gap:8px}
+  .iss-t .v{font-size:clamp(22px,6.6vw,28px)}
+  .iss-t .v.two{font-size:clamp(15px,4.4vw,19px);white-space:nowrap}
+  .sxp{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .apg{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .fxg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+  .fx-v{font-size:clamp(22px,7vmin,34px)}
+}
 </style>
 </head>
 <body>
@@ -208,11 +350,53 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
     </div>
   </section>
 
-  <!-- 3: hodiny -->
+  <!-- widgety (každý jde v Nastavení vypnout) -->
+  <section class="page" id="pg-weather" data-w="weather" data-title="Počasí"><div class="wempty">Načítám počasí…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-nameday" data-w="nameday" data-title="Svátek"><div class="wempty">Načítám svátky…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-f1" data-w="f1" data-title="Formule 1"><div class="wempty">Načítám Formuli 1…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-iss" data-w="iss" data-title="ISS">
+    <div class="wempty">Načítám polohu ISS…</div>
+    <div class="wbody" hidden>
+      <div class="iss">
+        <div class="tile iss-map"><canvas id="issMap"></canvas></div>
+        <div class="iss-t">
+          <div class="tile"><span class="lb">Poloha <span id="issAge" style="text-transform:none;letter-spacing:0"></span></span><span class="v two mono" id="issPos">—</span></div>
+          <div class="tile"><span class="lb">Výška</span><span class="v" id="issAlt">—</span></div>
+          <div class="tile"><span class="lb">Rychlost</span><span class="v" id="issVel">—</span></div>
+          <div class="tile"><span class="lb">Osvětlení</span><span class="v two" id="issVis" style="font-family:'Inter Tight',sans-serif">—</span><span class="sub" id="issFp"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmsg"></div>
+  </section>
+
+  <section class="page" id="pg-spacex" data-w="spacex" data-title="Start SpaceX"><div class="wempty">Načítám starty SpaceX…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-apod" data-w="apod" data-title="Snímek dne NASA"><div class="wempty">Načítám snímek dne…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-fx" data-w="fx" data-title="Kurzy měn"><div class="wempty">Načítám kurzy…</div><div class="wbody" hidden></div><div class="wmsg"></div></section>
+
+  <section class="page" id="pg-facts" data-w="facts" data-title="Zajímavost">
+    <div class="wempty">Načítám zajímavost…</div>
+    <div class="wbody fcp" hidden>
+      <div class="fc-card" id="fcCard">
+        <div class="fc-h"><span>Zajímavost</span><button class="btn sm" id="fcNext" type="button">Další ↻</button></div>
+        <div class="fc-b" id="fcBox"><div id="fcTx"></div></div>
+        <div class="fc-f">Text je anglicky · uselessfacts.jsph.pl</div>
+      </div>
+    </div>
+    <div class="wmsg"></div>
+  </section>
+
+  <!-- hodiny -->
   <section class="page" data-title="Hodiny">
     <div class="clock">
       <div class="t" id="cTime">--:--</div>
       <div class="d" id="cDate"></div>
+      <div class="cnd" id="cNd"></div>
       <div class="bp"><span><span class="muted" id="cSym">BTC</span> <b id="cPrice">—</b></span><span><span class="muted" id="cSatsLb">sats</span> <b id="cSats">—</b></span></div>
     </div>
   </section>
@@ -256,6 +440,22 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 
     <div class="sec"><h3>Automatické přepínání stránek</h3><div class="seg" id="rotSeg"><button data-v="0">Vypnuto</button><button data-v="10">10 s</button><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button></div></div>
 
+    <div class="sec"><h3>Widgety</h3>
+      <div id="wList"></div>
+      <p class="note">Každý zapnutý widget je samostatná stránka mezi Cardano sítí a Hodinami. Vypnuté widgety se nezobrazují, nestahují žádná data a automatické přepínání je přeskakuje.</p>
+    </div>
+
+    <div class="sec"><h3>Počasí – místo</h3>
+      <div class="row"><span class="g">Aktuálně: <b id="plCur"></b></span></div>
+      <div style="display:flex;gap:6px;margin-top:10px"><input type="search" id="plQ" placeholder="Hledat město (např. Brno, Olomouc…)" style="flex:1"><button class="btn" id="plGo" type="button">Hledat</button></div>
+      <div id="plRes"></div>
+    </div>
+
+    <div class="sec"><h3>NASA API klíč (volitelné)</h3>
+      <input type="text" id="nasaKey" placeholder="DEMO_KEY" autocomplete="off" spellcheck="false" style="width:100%">
+      <p class="note">Výchozí DEMO_KEY má malé limity a občas vrací chybu. Vlastní klíč je zdarma na api.nasa.gov. Snímek dne se kontroluje jen jednou za několik hodin.</p>
+    </div>
+
     <div class="sec"><h3>Noční ztlumení displeje</h3><div class="seg" id="nightSeg"><button data-v="off">Vypnuto</button><button data-v="22-7">22–7 h</button><button data-v="23-6">23–6 h</button><button data-v="0-24">Stále</button></div>
       <p class="note">V noci sníží jas obrazovky na minimum a ztmaví barvy. Šetří OLED displej i oči.</p>
       <label class="row"><input type="checkbox" id="shiftOn"><span class="g">Ochrana OLED: posouvat obsah o pár pixelů každou minutu</span></label>
@@ -271,7 +471,7 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
     </div>
 
     <div class="sec"><h3>O aplikaci</h3>
-      <p class="note">Živé ceny: Binance WebSocket (u párů s USDT), ostatní CoinGecko každou minutu. Data o síti Cardano: Blockfrost. Nastavení se ukládá jen v tomto telefonu.</p>
+      <p class="note">Živé ceny: Binance WebSocket (u párů s USDT), ostatní CoinGecko každou minutu. Data o síti Cardano: Blockfrost. Nastavení se ukládá jen v tomto telefonu.<br>Widgety: počasí Open-Meteo, svátky nameday.abalin.net, Formule 1 Jolpica (Ergast), poloha ISS wheretheiss.at (obrysy kontinentů Natural Earth, public domain), starty SpaceX Launch Library 2 (The Space Devs), snímek dne NASA APOD, kurzy měn Frankfurter (ECB), zajímavosti uselessfacts.jsph.pl.</p>
     </div>
   </div>
 </div>
@@ -281,7 +481,8 @@ select,input[type=text],input[type=number],input[type=search]{background:var(--b
 const CG='https://api.coingecko.com/api/v3', BN='https://api.binance.com', BF='https://cardano-mainnet.blockfrost.io/api/v0';
 const UP='#22c55e', DOWN='#ef4444';
 const LS='cryptodeck.v2';
-const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,cycle:15,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true};
+const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,cycle:15,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true,
+  widgets:{weather:true,nameday:true,f1:true,iss:true,spacex:true,apod:false,fx:false,facts:false},place:{name:'Praha',lat:50.0755,lon:14.4378},nasaKey:'DEMO_KEY'};
 const APP=!!window.CryptoDeck;   // běží v Android aplikaci (Pixel 10 Pro)
 if(APP)document.body.classList.add('app');
 // Shelley: epocha 208 začala 29. 7. 2020 21:44:51 UTC (slot 4 492 800), epocha = 432 000 s
@@ -292,8 +493,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.coins)&&s.coins.length)return{...DEF,...s};}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.coins)&&s.coins.length){const r={...DEF,...s};r.widgets={...DEF.widgets,...(s.widgets||{})};r.place=s.place&&isFinite(s.place.lat)&&isFinite(s.place.lon)?s.place:{...DEF.place};return r}}catch(e){}return JSON.parse(JSON.stringify(DEF));}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const wOn=id=>!!S.widgets[id];
+// cache posledních známých dat widgetů (při chybě API se ukáže poslední stav)
+let CACHE={};try{CACHE=JSON.parse(localStorage.getItem('cryptodeck.cache'))||{}}catch(e){}
+const cget=k=>CACHE[k];
+function cset(k,v){CACHE[k]=v;try{localStorage.setItem('cryptodeck.cache',JSON.stringify(CACHE))}catch(e){}}
 
 const M={};          // data mincí podle CoinGecko id
 let rate=1;          // přepočet USDT -> zvolená měna
@@ -518,6 +724,8 @@ function renderClock(){
   $('#cTime').innerHTML=`${hh}:${mm}<span>${ss}</span>`;
   $('#cDate').textContent=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('#barClock').textContent=`${hh}:${mm}`;
+  const nd=wOn('nameday')?ND[dayKey(d)]:null;
+  $('#cNd').innerHTML=nd&&nd!=='—'?`Svátek má <b>${esc(nd)}</b>`:'';
 }
 function renderClockPrice(){
   const o=M[S.main]; if(!o)return;
@@ -590,7 +798,9 @@ function checkAlerts(){
 }
 
 /* ---------- stránky ---------- */
-const pages=$('#pages'), pageEls=[...document.querySelectorAll('.page')];
+const pages=$('#pages');
+document.querySelectorAll('.page[data-w]').forEach(el=>{el.hidden=!wOn(el.dataset.w)});
+let pageEls=[...document.querySelectorAll('.page')].filter(p=>!p.hidden);   // jen zapnuté stránky
 $('#dots').innerHTML=pageEls.map(()=>'<i></i>').join('');
 let cur=0, lastTouch=0, lastSwitch=Date.now(), lastCycle=Date.now(), cycShown=1;
 function curPage(){return Math.round(pages.scrollLeft/pages.clientWidth)}
@@ -600,6 +810,7 @@ function onPage(){
   $('#pageTitle').textContent=pageEls[i]?.dataset.title||'';
   lastSwitch=Date.now();
   if(i===0){cycShown=1;lastCycle=Date.now()}
+  if(typeof widgetTick==='function')widgetTick();
 }
 pages.addEventListener('scroll',()=>requestAnimationFrame(onPage),{passive:true});
 function goPage(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior:smooth?'smooth':'auto'})}
@@ -607,7 +818,7 @@ function goPage(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')goPage(Math.min(pageEls.length-1,cur+1));if(e.key==='ArrowLeft')goPage(Math.max(0,cur-1))});
 
 let rzT;
-addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{goPage(cur,false);fitBig();scheduleRender(true)},120)});
+addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{goPage(cur,false);fitBig();scheduleRender(true);wRerender()},120)});
 
 /* ---------- ovládání ---------- */
 function showCoin(id){view=id;lastCycle=Date.now();scheduleRender(true);loadChart()}
@@ -637,7 +848,7 @@ function goFull(){const d=document.documentElement;try{(d.requestFullscreen||d.w
 $('#fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFull()};
 $('#start').addEventListener('click',()=>{unlockAudio();keepAwake();goFull();$('#start').classList.remove('show')});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();refreshAll()}});
-addEventListener('online',refreshAll);
+addEventListener('online',()=>{for(const id of Object.keys(WS))if(!WS[id].ok)WS[id].last=0;refreshAll()});
 
 /* ---------- nastavení ---------- */
 let snap='';
@@ -655,7 +866,7 @@ function renderSettings(){
   seg($('#nightSeg'),S.night,v=>{S.night=v;applyNight()});
   $('#shiftOn').checked=S.shift; $('#shiftOn').onchange=e=>{S.shift=e.target.checked;save();if(!S.shift)pixelShift()};
   $('#bfKey').value=S.bfKey||''; $('#bfKey').onchange=e=>{S.bfKey=e.target.value.trim();save();resetChain()};
-  renderCoins(); renderAlerts();
+  renderCoins(); renderAlerts(); renderWList();
 }
 $('#testSnd').onclick=()=>{unlockAudio();beep([[660,.12],[990,.22]],.25)};
 function renderCoins(){
@@ -723,6 +934,519 @@ window.onBack=function(){
 };
 if(APP){$('#start').classList.remove('show');unlockAudio()}
 
+/* ================= WIDGETY ================= */
+const WIDS=['weather','nameday','f1','iss','spacex','apod','fx','facts'];
+const WNAME={weather:['Počasí','teď, hodinová a 7denní předpověď (Open-Meteo)'],nameday:['Svátek','dnešní a následující jmeniny'],f1:['Formule 1','příští závod, program, pořadí jezdců'],
+  iss:['ISS','mapa s polohou a dráhou stanice'],spacex:['Start SpaceX','odpočet k nejbližšímu startu'],apod:['Snímek dne NASA','Astronomy Picture of the Day'],
+  fx:['Kurzy měn','EUR, USD, GBP, CHF, PLN vůči CZK'],facts:['Zajímavost','náhodný fakt (anglicky)']};
+const WD={};     // data widgetů
+const WS={};     // stav plánovače: {last,ok,busy}
+const pg=id=>document.getElementById('pg-'+id);
+const pad2=n=>String(n).padStart(2,'0');
+const dayKey=d=>{d=d||new Date();return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`};
+const dayPlus=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)};
+const hm=t=>new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
+const cdParts=ms=>{const s=Math.floor(Math.max(0,ms)/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}};
+const tmp=v=>v==null||!isFinite(v)?'—':String(Math.round(v)).replace('-','−')+'°';
+const lcfirst=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const dtShort=t=>lcfirst(new Date(t).toLocaleString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}));
+function wShow(id,has,emptyHtml){const p=pg(id);p.querySelector('.wbody').hidden=!has;const e=p.querySelector('.wempty');if(e){e.hidden=has;if(!has&&emptyHtml)e.innerHTML=emptyHtml}}
+function wMsg(id,txt,err){const m=pg(id).querySelector('.wmsg');if(!m)return;m.textContent=txt||'';m.classList.toggle('err',!!err)}
+function wBody(id,html){pg(id).querySelector('.wbody').innerHTML=html}
+function wFail(id,e){
+  const t=WD[id]&&WD[id].t;
+  if(t){wMsg(id,`Nelze aktualizovat · data z ${hm(t)}`+(e&&e.hint?` · ${e.hint}`:''),true)}
+  else wShow(id,false,`<div><b>Data se nepodařilo načíst</b>Zkusím to znovu za chvíli.<br><span style="font-size:12px">${esc(e&&(e.hint||e.message)||'')}</span></div>`);
+}
+/* přizpůsobí velikost textu více řádků tak, aby se vešel do boxu */
+function fitIn(el,box,max,min=12){
+  el.style.fontSize=max+'px';
+  let s=max;
+  while(s>min&&(el.scrollHeight>box.clientHeight+1||el.scrollWidth>box.clientWidth+1)){s-=2;el.style.fontSize=s+'px'}
+}
+
+/* ---------- plánovač ---------- */
+function visW(){const el=pageEls[cur];return el&&el.dataset.w?el.dataset.w:null}
+async function runW(id){
+  const st=WS[id]||(WS[id]={last:0,ok:false,busy:false}); st.busy=true; st.last=Date.now();
+  try{st.ok=!!(await WG[id].load())}catch(e){st.ok=false}
+  st.busy=false;
+}
+function widgetTick(){
+  const now=Date.now(), vid=visW();
+  for(const id of WIDS){
+    if(!wOn(id))continue;
+    const w=WG[id], st=WS[id]||(WS[id]={last:0,ok:false,busy:false});
+    if(!st.busy){
+      const iv=vid===id&&w.intVis?w.intVis:w.int, rt=typeof w.retry==='function'?w.retry():w.retry;
+      const waited=now-st.last;
+      if(waited>=(st.ok?iv:rt)||(w.stale&&waited>=rt&&w.stale()))runW(id);
+    }
+    if(vid===id&&w.sec)w.sec();
+  }
+}
+function buildDots(){$('#dots').innerHTML=pageEls.map(()=>'<i></i>').join('')}
+function rebuildPages(){
+  const keep=pageEls[cur];
+  document.querySelectorAll('.page[data-w]').forEach(el=>{el.hidden=!wOn(el.dataset.w)});
+  pageEls=[...document.querySelectorAll('.page')].filter(p=>!p.hidden);
+  buildDots();
+  let i=pageEls.indexOf(keep); if(i<0)i=0;
+  cur=-1; goPage(i,false); onPage();
+}
+function applyWidgets(){
+  const was=new Set(pageEls.map(p=>p.dataset.w).filter(Boolean));
+  rebuildPages();
+  for(const id of WIDS){
+    if(!wOn(id))continue;
+    if(!was.has(id)){const st=WS[id]||(WS[id]={last:0,ok:false,busy:false});if(!(WD[id]&&WD[id].t)){st.last=0;st.ok=false}}
+    WG[id].render&&WG[id].render();
+  }
+  renderClock(); widgetTick();
+}
+function wRerender(){for(const id of WIDS)if(wOn(id)&&WG[id].render)WG[id].render()}
+
+/* ---------- počasí (Open-Meteo) ---------- */
+const WMO={0:['Jasno','clear'],1:['Převážně jasno','mostly'],2:['Polojasno','partly'],3:['Zataženo','cloud'],45:['Mlha','fog'],48:['Namrzající mlha','fog'],
+  51:['Slabé mrholení','drizzle'],53:['Mrholení','drizzle'],55:['Silné mrholení','drizzle'],56:['Namrzající mrholení','sleet'],57:['Namrzající mrholení','sleet'],
+  61:['Slabý déšť','rain'],63:['Déšť','rain'],65:['Silný déšť','rain'],66:['Namrzající déšť','sleet'],67:['Namrzající déšť','sleet'],
+  71:['Slabé sněžení','snow'],73:['Sněžení','snow'],75:['Silné sněžení','snow'],77:['Sněhová zrna','snow'],
+  80:['Slabé přeháňky','shower'],81:['Přeháňky','shower'],82:['Silné přeháňky','shower'],85:['Sněhové přeháňky','snow'],86:['Silné sněhové přeháňky','snow'],
+  95:['Bouřka','thunder'],96:['Bouřka s kroupami','thunder'],99:['Silná bouřka s kroupami','thunder']};
+const _svg=i=>`<svg viewBox="0 0 48 48" aria-hidden="true">${i}</svg>`;
+const _cloud=(f,tr)=>`<path fill="${f}"${tr?` transform="${tr}"`:''} d="M14 38h21a8 8 0 0 0 1-15.9 11 11 0 0 0-20.6-2A9.5 9.5 0 0 0 14 38z"/>`;
+const _sun=(cx,cy,r)=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4,c=Math.cos(a),n=Math.sin(a);s+=`M${(cx+c*(r+3)).toFixed(1)} ${(cy+n*(r+3)).toFixed(1)}L${(cx+c*(r+6)).toFixed(1)} ${(cy+n*(r+6)).toFixed(1)}`}
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fbbf24"/><path d="${s}" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" fill="none"/>`};
+const _moon=tr=>`<path fill="#e8dcae"${tr?` transform="${tr}"`:''} d="M24 6a17 17 0 1 0 18 23 13.5 13.5 0 0 1-18-23z"/>`;
+const _drops=(d,w,c)=>`<path d="${d}" stroke="${c||'#5b9bff'}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+function wxIcon(kind,day){
+  const peek=(cx,cy,r)=>day?_sun(cx,cy,r):_moon(`translate(${cx-12} ${cy-12}) scale(.5)`);
+  const dark='#7d8a9b', light='#aab6c6';
+  switch(kind){
+    case 'clear':return _svg(day?_sun(24,24,9.5):_moon());
+    case 'mostly':return _svg(peek(18,17,7)+_cloud(light,'translate(5 3) scale(.8)'));
+    case 'partly':return _svg(peek(17,16,6.5)+_cloud(light,'translate(3 4) scale(.92)'));
+    case 'cloud':return _svg(_cloud('#566274','translate(9 -9) scale(.72)')+_cloud(light,'translate(0 -1)'));
+    case 'fog':return _svg(_cloud('#8b98a8','translate(0 -6) scale(.92)')+_drops('M9 33h30M14 39h24','2.6','#8b98a8'));
+    case 'drizzle':return _svg(_cloud(dark,'translate(0 -5)')+_drops('M17 36l-1.5 4M25 36l-1.5 4M33 36l-1.5 4','2.2'));
+    case 'rain':return _svg(_cloud(dark,'translate(0 -5)')+_drops('M17 36l-3 8M25 36l-3 8M33 36l-3 8','3'));
+    case 'shower':return _svg(peek(15,13,5)+_cloud(dark,'translate(2 -3)')+_drops('M19 38l-3 7M28 38l-3 7M36 38l-3 7','3'));
+    case 'sleet':return _svg(_cloud(dark,'translate(0 -5)')+_drops('M16 36l-3 8M32 36l-3 8','3')+_drops('M24 38h.01M24 44h.01','4','#dbeafe'));
+    case 'snow':return _svg(_cloud(dark,'translate(0 -5)')+_drops('M16 37h.01M24 37h.01M32 37h.01M20 43h.01M28 43h.01','4.5','#dbeafe'));
+    case 'thunder':return _svg(_cloud('#5f6b7c','translate(0 -6)')+`<path fill="#fde047" d="M27 27l-8 12h5l-2 9 10-14h-5z"/>`);
+  }
+  return _svg(_cloud(light));
+}
+function shapeWx(d,p){
+  const c=d.current,h=d.hourly,dl=d.daily;
+  let i0=h.time.indexOf(c.time.slice(0,13)+':00'); if(i0<0)i0=0;
+  const hours=[];for(let i=i0;i<Math.min(h.time.length,i0+12);i++)hours.push({h:h.time[i].slice(11,13),t:h.temperature_2m[i],c:h.weather_code[i],p:h.precipitation_probability?h.precipitation_probability[i]:null,d:h.is_day?h.is_day[i]:1});
+  const days=dl.time.map((t,i)=>({d:t,c:dl.weather_code[i],mx:dl.temperature_2m_max[i],mn:dl.temperature_2m_min[i],p:dl.precipitation_probability_max?dl.precipitation_probability_max[i]:null}));
+  return{t:Date.now(),p,cur:{t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,c:c.weather_code,w:c.wind_speed_10m,d:c.is_day},hours,days};
+}
+async function loadWeather(){
+  const p=S.place;
+  try{
+    const d=await getJ(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`
+      +`&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7&wind_speed_unit=kmh`);
+    WD.weather=shapeWx(d,p); cset('weather',WD.weather); wMsg('weather',''); renderWeather(); return true;
+  }catch(e){wFail('weather',e);return false}
+}
+function renderWeather(){
+  const w=WD.weather; if(!w)return;
+  const [dsc,kind]=WMO[w.cur.c]||['—','cloud'];
+  wShow('weather',true);
+  const hrs=w.hours.map(x=>{const k=(WMO[x.c]||[0,'cloud'])[1];return `<div class="hc"><span>${esc(x.h)}</span>${wxIcon(k,x.d)}<b>${tmp(x.t)}</b><i>${x.p>=30?x.p+' %':''}</i></div>`}).join('');
+  const days=w.days.map((x,i)=>{const k=(WMO[x.c]||[0,'cloud'])[1],[y,m,dd]=x.d.split('-').map(Number);
+    const wd=i===0?'Dnes':lcfirst(new Date(y,m-1,dd).toLocaleDateString('cs-CZ',{weekday:'short'}));
+    return `<div class="dc"><span class="dw">${esc(wd)}</span>${wxIcon(k,1)}<span class="pp">${x.p>=30?x.p+' %':''}</span><b>${tmp(x.mx)}</b><span class="mn">${tmp(x.mn)}</span></div>`}).join('');
+  wBody('weather',`<div class="wx">
+    <div class="tile wx-now"><span class="lb">${esc(w.p.name)}</span>
+      <div class="tp"><span class="t">${tmp(w.cur.t)}</span><span class="ic">${wxIcon(kind,w.cur.d)}</span></div>
+      <div class="ds">${esc(dsc)}</div>
+      <div class="wf"><div><span>Pocitově</span><b>${tmp(w.cur.f)}</b></div><div><span>Vítr</span><b>${Math.round(w.cur.w)} km/h</b></div><div><span>Vlhkost</span><b>${Math.round(w.cur.h)} %</b></div></div></div>
+    <div class="tile wx-h"><span class="lb">Dalších 12 hodin</span><div class="hrs">${hrs}</div></div>
+    <div class="tile wx-d"><span class="lb">Předpověď na ${w.days.length} dní</span><div class="dys">${days}</div></div></div>`);
+}
+
+/* ---------- svátek (nameday.abalin.net) ---------- */
+let ND={};
+async function ndFetch(d){
+  const r=await getJ(`https://nameday.abalin.net/api/V2/date?day=${d.getDate()}&month=${d.getMonth()+1}&country=cz`,10000);
+  let n=r&&r.data&&r.data.cz; if(!n)throw new Error('prázdná odpověď');
+  n=String(n).trim(); return /^(n\/a|-+)$/i.test(n)?'—':n;
+}
+async function loadNameday(){
+  const days=[0,1,2].map(dayPlus), miss=days.filter(d=>ND[dayKey(d)]==null);
+  const res=await Promise.allSettled(miss.map(ndFetch));
+  res.forEach((r,i)=>{if(r.status==='fulfilled')ND[dayKey(miss[i])]=r.value});
+  const k0=dayKey(days[0]); for(const k of Object.keys(ND))if(k<k0)delete ND[k];
+  cset('nameday',ND); renderNameday(); renderClock();
+  const ok=ND[k0]!=null&&ND[dayKey(days[1])]!=null;
+  if(ND[k0]==null)wFail('nameday',new Error('svátky se nepodařilo stáhnout')); else wMsg('nameday','');
+  return ok;
+}
+let ndRendered='';
+function renderNameday(){
+  const k0=dayKey(); if(ND[k0]==null)return;
+  ndRendered=k0; wShow('nameday',true);
+  const dt=n=>lcfirst(dayPlus(n).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'}));
+  wBody('nameday',`<div class="ndp">
+    <div class="tile a"><span class="lb">Dnes má svátek</span><div class="nd-name">${esc(ND[k0])}</div><div class="nd-date">${esc(dt(0))}</div></div>
+    <div class="tile sm b"><span class="lb">Zítra</span><div class="nd-name">${esc(ND[dayKey(dayPlus(1))]||'—')}</div><div class="nd-date">${esc(dt(1))}</div></div>
+    <div class="tile sm c"><span class="lb">Pozítří</span><div class="nd-name">${esc(ND[dayKey(dayPlus(2))]||'—')}</div><div class="nd-date">${esc(dt(2))}</div></div></div>`);
+  pg('nameday').querySelectorAll('.nd-name').forEach(el=>fit(el,parseFloat(getComputedStyle(el).fontSize)||38,16));
+}
+function secNameday(){if(ndRendered!==dayKey())renderNameday()}
+
+/* ---------- Formule 1 (Jolpica) ---------- */
+const F1J='https://api.jolpi.ca/ergast/f1/';
+const F1SES=[['FirstPractice','1. trénink'],['SecondPractice','2. trénink'],['ThirdPractice','3. trénink'],['SprintQualifying','Sprint kvalifikace'],['SprintShootout','Sprint kvalifikace'],['Sprint','Sprint'],['Qualifying','Kvalifikace']];
+let _cn=null;
+function csCountry(n){
+  if(!n)return '';
+  if(!_cn){_cn={};try{const en=new Intl.DisplayNames(['en'],{type:'region'});
+    for(let a=65;a<91;a++)for(let b=65;b<91;b++){const c=String.fromCharCode(a,b);try{const v=en.of(c);if(v&&v!==c)_cn[v.toLowerCase()]=c}catch(e){}}
+    Object.assign(_cn,{uk:'GB',usa:'US',uae:'AE','united states':'US','united kingdom':'GB','united arab emirates':'AE',korea:'KR'})}catch(e){}}
+  const c=_cn[String(n).toLowerCase()]; if(!c)return n;
+  try{return new Intl.DisplayNames(['cs'],{type:'region'}).of(c)||n}catch(e){return n}
+}
+function shapeRace(r){
+  const at=o=>o&&o.date?new Date(o.date+'T'+(o.time||'12:00:00Z')).getTime():null;
+  const ses=[];for(const [k,l] of F1SES){const t=at(r[k]);if(t)ses.push({l,t})}
+  const t=at(r); ses.push({l:'Závod',t,race:1}); ses.sort((a,b)=>a.t-b.t);
+  const L=r.Circuit&&r.Circuit.Location||{};
+  return{name:r.raceName,round:+r.round,season:r.season,circuit:r.Circuit&&r.Circuit.circuitName,loc:L.locality,country:L.country,t,ses};
+}
+async function loadF1(){
+  const [st,nx,ct]=await Promise.allSettled([getJ(F1J+'current/driverStandings.json',15000),getJ(F1J+'current/next.json',15000),getJ(F1J+'current/constructorStandings.json',15000)]);
+  if(st.status!=='fulfilled'&&nx.status!=='fulfilled')throw st.reason;
+  const old=WD.f1||{}, f={t:Date.now(),standings:old.standings||[],sSeason:old.sSeason,sRound:old.sRound,next:old.next||null,nextSeason:old.nextSeason,teams:old.teams||[]};
+  if(st.status==='fulfilled'){
+    const sl=(st.value.MRData.StandingsTable.StandingsLists||[])[0];
+    f.standings=sl?sl.DriverStandings.map(x=>({pos:+x.position,code:x.Driver.code||x.Driver.familyName.slice(0,3).toUpperCase(),given:x.Driver.givenName,fam:x.Driver.familyName,team:(x.Constructors&&x.Constructors[0]||{}).name||'',pts:+x.points,wins:+x.wins})):[];
+    f.sSeason=sl?sl.season:null; f.sRound=sl?+sl.round:null;
+  }
+  if(ct.status==='fulfilled'){
+    const cl=(ct.value.MRData.StandingsTable.StandingsLists||[])[0];
+    f.teams=cl?cl.ConstructorStandings.slice(0,5).map(x=>({name:x.Constructor.name,pts:+x.points})):[];
+  }
+  if(nx.status==='fulfilled'){
+    const rt=nx.value.MRData.RaceTable; f.nextSeason=rt.season; f.next=null;
+    if(rt.Races&&rt.Races.length)f.next=shapeRace(rt.Races[0]);
+    else{ // mimo sezónu: zkus kalendář příští sezóny
+      try{const cal=await getJ(F1J+rt.season+'.json',15000);const rs=(cal.MRData.RaceTable.Races||[]).map(shapeRace);f.next=rs.find(r=>r.t>Date.now())||null}catch(e){}
+    }
+  }
+  WD.f1=f; cset('f1',f); renderF1();
+  if(st.status!=='fulfilled'||nx.status!=='fulfilled'){wMsg('f1','Část dat se nepodařilo obnovit',true);return false}
+  wMsg('f1',''); return true;
+}
+let f1Idx=-2;
+function f1NextIdx(r){return r.ses.findIndex(s=>s.t>Date.now())}
+function renderF1(){
+  const f=WD.f1; if(!f)return;
+  wShow('f1',true);
+  const r=f.next, S1=f.standings||[];
+  let left;
+  if(r){
+    f1Idx=f1NextIdx(r);
+    const first=r.round===1;
+    const rows=r.ses.map((s,i)=>{const c=i===f1Idx?'nx'+(s.race?' r':''):'';return `<div class="${c}">${esc(s.l)}</div><div class="${c}">${esc(dtShort(s.t))}</div>`}).join('');
+    left=`<div class="tile"><span class="lb">${first?'První závod sezóny '+esc(r.season):'Příští závod · kolo '+r.round}</span>
+      <div class="f1-gp">${esc(r.name)}</div><div class="f1-loc">${esc(r.circuit||'')}${r.loc?' · '+esc(r.loc):''}${r.country?', '+esc(csCountry(r.country)):''}</div>
+      <div class="f1-cd" id="f1cd"></div><div class="f1-ses">${rows}</div></div>`;
+  }else{
+    const ch=S1[0];
+    left=`<div class="tile"><span class="lb">Sezóna ${esc(f.sSeason||'')} skončila</span>
+      ${ch?`<div class="f1-loc" style="margin-top:6px">Mistr světa ${esc(f.sSeason||'')}</div><div class="f1-ch">${esc(ch.given+' '+ch.fam)}</div>
+      <div class="f1-loc">${esc(ch.team)} · ${esc(ch.pts)} bodů · ${esc(ch.wins)} vítězství</div>`:''}
+      ${(f.teams||[]).length?`<div class="f1-loc" style="margin-top:8px">Pohár konstruktérů</div><div class="f1-ses" style="margin-top:0">${f.teams.map((t,i)=>`<div class="${i===0?'nx':''}">${i+1}. ${esc(t.name)}</div><div class="${i===0?'nx':''} mono">${t.pts}</div>`).join('')}</div>`:''}
+      <div class="f1-loc" style="margin-top:auto">Kalendář sezóny ${esc(f.nextSeason||'')} zatím není zveřejněn. Jakmile bude, zobrazí se tu odpočet a program víkendu.</div></div>`;
+  }
+  const title=!f.sSeason?'Pořadí jezdců':r?`Pořadí jezdců · po ${f.sRound}. kole`:`Konečné pořadí jezdců ${esc(f.sSeason)}`;
+  const tbl=S1.length?S1.slice(0,10).map((x,i)=>`<div class="fr${!r&&i===0?' ch':''}"><span class="p mono">${x.pos}</span><span class="cd">${esc(x.code)}</span><span class="nm">${esc(x.fam)}<small>${esc(x.team)}</small></span><span class="pt">${x.pts}</span></div>`).join('')
+    :'<div class="wempty">Pořadí zatím není k dispozici.</div>';
+  wBody('f1',`<div class="f1">${left}<div class="tile"><span class="lb">${title}</span><div class="frs">${tbl}</div></div></div>`);
+  secF1();
+}
+function secF1(){
+  const f=WD.f1; if(!f||!f.next)return;
+  if(f1NextIdx(f.next)!==f1Idx){renderF1();return}
+  const el=$('#f1cd'); if(!el)return;
+  const ms=f.next.t-Date.now();
+  if(ms<=0){el.textContent=ms>-3*3600e3?'Závod právě probíhá':'Čeká se na výsledky';return}
+  const c=cdParts(ms); el.textContent=c.d?`${c.d} d ${pad2(c.h)} h ${pad2(c.m)} min`:`${pad2(c.h)}:${pad2(c.m)}:${pad2(c.s)}`;
+}
+
+/* ---------- ISS (wheretheiss.at) ---------- */
+const ISSU='https://api.wheretheiss.at/v1/satellites/25544';
+const LAND_ENC='-gk,-m8,-6,-a,-1j,4,-6,3,18,-1,d,8|-188,-m3,-j,-1,-q,a,6,4,j,-2,h,-6|-ck,-lo,d,-5,6,-f,-1f,-8,-19,-2,-d,4,2,4,u,6,n,g,k,2|-xo,-kf,p,0,-f,-6,-e,1,-a,3,2,4|-ri,-jz,m,-1,6,-5,-1a,0,-f,6,j,0|-j1,-jq,-3,-c,-10,-3,5,4,-v,0,0,4,b,4,i,1,4,h,5,5,9,1,g,-g|-1e0,-nj,9,6,i,-4,e,4,f,-4,18,6,u,-7,2h,-8,t,3,1v,-5,1i,6,2,4,-20,3,-z,6,9,c,-2,5,-13,9,1q,-2,16,a,-v,9,-1m,3,-s,b,-3,b,e,-4,1l,-1,1g,9,-4,8,3,3,d,2,6,-3,2j,c,4b,-2,1m,8,g,-a,a,3,11,-8,1y,-1,5,4,-c,7,-c,1,-c,f,1a,-3,s,-7,1q,3,9,7,14,-9,11,-4,c,8,15,-9,21,a,i,a,-e,n,9,c,-1,c,4,4,17,n,1g,d,6,-2,-4,-4,-18,-9,-6,-7,5,-7,-g,-3,-k,-f,p,-c,e,-f,a,-u,-10,-g,-1q,-d,-1u,-1,z,-c,-16,-5,-1,-8,q,-b,4d,-l,f,-8,2c,f,1y,-4,k,7,3e,b,-b,a,-1n,-2,-2,c,5,2,1s,e,1s,6,1e,a,i,6,3,4,-b,2,b,8,v,7,k,b,t,-4,5,8,q,-6,10,3,5,-4,27,h,i,-1,d,-8,q,8,h,-4,16,5,m,-2,b,-6,19,2,1d,8,j,c,1b,-d,y,c,1i,9,1z,j,j,-2,n,-d,r,-7,r,6,1c,-5,8,-d,-1,-5,-i,-6,1,-4,c,0,-c,-c,k,-4,b,2,t,m,11,4,f,c,11,b,14,1,c,9,h,-9,1p,-3,13,2,v,g,y,-d,14,2,y,8,k,-8,16,-6,y,8,1k,-3,1o,6,3,9,f,-f,9,-2,28,1,b,-a,m,-5,11,-5,i,3,1d,-a,o,-a,1l,-2,13,-9,-j,-k,-w,-7,-p,-i,-1,-9,c,-b,j,-1,4,-5,-1g,-4,-k,-h,13,-f,1g,-9,5,-5,12,-6,1f,-1,0,-1j,-2rj,0|-iu,-ey,r,-9,-4,-5,-f,3,-b,-7,-b,1,-v,a,-o,h,10,-d,8,c,a,4,a,-6|-g9,-e7,8,-4,-3,-4,-e,-3,-4,4,-9,-5,-5,5,c,5,8,-2|jj,-dt,-g,-1,2,c,h,-7|14e,-bc,a,-3,j,2,-4,-n,-3,3,-7,-7,-9,1,-d,s|1c2,-bd,2,-4,8,4,2,-4,-f,-l,4,-5,-g,-3,-9,-h,-d,-7,-q,4,3,b,z,l,n,p|1ci,-a2,7,-a,1,7,6,-b,8,-3,h,2,-5,-f,-8,1,-c,-m,-8,-4,-5,4,5,8,-3,6,-b,4,8,7,1,e,-l,t,h,-8|1af,-66,-4,-2,-j,d,-8,a,5,0,l,-g|dx,-3s,3,-l,-7,0,1,-c,-r,-28,-h,-7,-g,b,-5,o,b,k,-4,r,4,c,j,4,e,c,2,9,4,-1,9,i,6,-9|13w,-3u,3,-7,7,3,8,-8,a,-14,o,-e,9,-j,a,-1,2,-b,k,-i,7,-s,-7,-z,-j,-r,-a,-v,-h,-4,-k,-c,-e,6,1,5,-e,-9,-u,8,-a,j,-f,5,1,c,-5,-7,-9,-2,b,h,-1,7,-i,-k,-8,4,-9,j,-u,b,-1g,-7,-j,-8,-5,-9,-12,-1,-j,-b,-e,1,-g,8,0,6,7,3,1,b,-8,r,-h,y,5,-4,-4,9,8,-7,-8,j,7,q,1,-7,4,7,l,b,16,a,d,f,1,9,7,9,4,-9,5,2,-4,5,3,5,5,-2,1,7,d,e,e,4,d,-b,c,-1,-2,6,c,j,k,4,0,5,-8,3,z,-9,c,3,5,-5,-a,-9,-5,-h,1b,-r,7,3,8,o,-2,d,6,r,4,3,b,-r|yk,-2t,-9,-1,5,9,b,6,m,3,-m,-a|wr,-29,c,-6,-o,-3,9,6|y5,-29,-1,-6,-f,-2,-e,1,0,4,l,-1|u6,-1w,j,-1,3,4,1d,-j,-b,-4,-29,e,-2,5,-9,0,7,a,o,-5|168,-1j,-n,-8,-e,6,1,3,e,-1,3,5,1,-5,6,0,8,7,-1,6,8,-1,0,-6|109,-v,3,-8,-t,5,2,6,d,0|16j,-19,-3,-3,-4,a,-h,b,8,-1,f,-c|119,-c,3,-g,b,-6,8,b,k,6,1r,-m,e,-g,g,-6,3,-5,-9,-1,2,-7,f,-h,6,0,0,-4,f,-8,-8,-4,-l,6,-j,k,-d,5,-e,-6,1,-8,-8,-3,-g,2,-9,8,-a,2,-f,-3,b,b,-8,j,-16,j,-7,-6,-2,8,-8,5,h,6,-f,0,-h,d,j,5,g,-4|ys,e,-8,-a,-7,-2,-z,0,-2,-7,9,-9,o,8,0,-5,-5,2,-d,-a,h,-y,-6,-3,-4,3,5,8,-c,-1,1,4,-7,6,1,a,-7,-3,1,-q,-a,1,1,j,-7,7,c,y,9,7,w,-4,a,7|zr,b,-1,-8,-5,1,0,-d,-7,j,5,c,1,-6,6,-1|te,-1n,-b,0,-l,h,-x,18,-7,g,-x,11,m,-3,v,-v,b,0,8,-7,d,-d,-4,-8,a,-4,5,-c,c,-8,-2,-c|wr,i,b,-9,-c,-1,-3,-g,-9,-7,-5,-p,-1,3,-b,-4,-4,6,-c,4,-c,-4,-4,5,-f,1,-1,d,-a,b,0,i,6,7,f,-1,2,8,g,4,11,12,p,-f,-j,-m,7,-9|z4,2c,1,-c,-3,-9,-4,a,-4,-5,0,-c,-c,6,0,c,-6,4,-f,-9,-2,3,4,8,c,7,3,-5,h,8,-1,8,9,-a|mk,1q,-9,-2,-4,8,-2,e,4,g,h,-n,-2,-a|yg,2v,-a,-d,-6,7,5,c,6,0,-2,-6,8,9|wx,2l,-d,-9,5,7,i,n,2,-8,-7,-6|xv,3b,c,-3,-b,-c,0,a|yv,3e,3,-c,-8,3,3,-9,-5,-3,-5,e,6,-1,0,4,-6,8,9,-1|xp,55,9,0,3,-e,-8,-c,0,-g,n,-5,1,-d,-c,b,-2,-4,-7,6,-e,1,4,6,-3,3,-1,-4,-5,6,-2,e,4,-4,4,p|-ld,4z,-e,3,5,3,g,-6|-k6,5j,q,-3,h,-a,-4,-4,-k,2,-7,-8,-a,6,-l,1,1,4,l,0,-5,8,-6,1,2,3|un,57,-8,-5,-8,3,-1,9,m,7,2,-4,-4,-4|-m5,6c,e,-3,q,-i,f,-4,-8,-4,-s,0,7,5,-a,3,-6,9,-v,6,-4,2,4,2,-w,-7,h,b,r,1|xo,6c,-5,-8,-6,g,e,h,5,-3,-2,-6|11e,9h,-4,-9,-4,3,-8,-8,-6,3,0,5,f,9|4b,am,-4,-g,-r,a,2,5,m,0|2k,bg,6,-7,-1,-d,-d,0,-2,i,5,-1|136,ab,-7,-k,-v,-5,-e,-b,-7,3,0,8,-15,-7,a,-8,-7,-g,-6,-5,-5,4,2,9,-a,a,w,l,v,1,a,i,7,-5,k,e,9,u,b,2,5,-e,0,-8,-9,-a|2o,bq,-4,-8,-7,9,9,7|13z,ca,7,-2,7,4,2,-b,-e,-3,-9,-a,-g,7,-5,-b,-b,0,-2,a,5,7,b,1,6,m,b,-b|-yb,dh,-m,3,-o,c,-3,8,q,-5,j,-c|-fl,e3,-7,-9,7,3,6,-2,-3,-3,n,-4,-3,-7,7,2,5,-c,-5,-8,-b,1,0,a,-c,-9,-6,0,7,5,-a,2,-u,0,5,7,-4,2,i,m,f,9,5,0,-2,-3|-10v,f0,a,1,-4,-b,9,-8,-4,0,-f,c,-1,8|13w,e3,b,-h,-f,3,-6,-e,9,-b,0,-7,-8,6,-6,-7,1,1e,-6,9,1,e,9,5,-4,4,5,2,5,-q|-1w,ej,-i,-6,-e,1,8,b,-5,a,u,d,a,-6,-5,-7,2,-7|3j,fg,-6,-8,-b,6,-1,4,f,3|-16i,fv,-a,-4,-7,8,f,5,b,-4|-u,ga,-b,-a,l,1,-b,-h,a,-1,a,-d,7,-1,9,-g,c,-2,-7,-9,4,-5,-9,-5,-z,-1,-m,-7,-6,2,o,c,-j,6,b,3,-6,5,2,7,f,-1,2,6,-7,6,-c,2,-2,a,-6,-5,-6,f,c,i,8,0|-mr,hf,-c,-5,-9,3,l,4|-1bp,hq,u,-5,-8,-3,-n,4|-no,i9,2,-5,1d,-f,-9,-3,-l,7,-o,-a,-4,5,-d,-1,8,5,5,h|-41,ih,-2,-7,b,-7,-d,-7,-12,-9,-15,5,a,4,-m,5,i,5,-l,2,6,7,g,1,f,-7,18,8|-l3,in,-b,0,-2,5,4,5,h,-1,-1,-6|-1e0,j6,1f,-i,-1,-6,7,-3,-3,8,r,-2,k,-9,-q,-6,-1,-9,-4,-2,-u,6,-2,5,-m,0,-5,3,2,4,-c,-2,5,-5,-6,-4,-q,-4,k,-g,-2,-7,-i,2,-11,-8,-y,-i,-e,7,-q,-8,-5,4,-9,-5,-e,2,-f,-h,1,-4,b,-2,-1,-e,-a,-1,-4,-8,4,-4,-h,-6,-4,-b,-f,-2,-3,-b,-e,-9,-e,18,5,e,9,a,g,3,1h,u,8,f,-c,-1,-6,-9,-q,-b,-8,d,-q,-4,-p,-g,8,-7,-11,-3,0,7,-f,2,-d,-5,-1r,-2,-1z,-17,g,-1,f,-8,6,5,b,-1,e,-b,1,-9,-8,-a,-5,-s,-j,-l,-x,-t,-e,-6,-c,5,-n,-e,-3,-a,-m,-b,-1,-6,a,-6,b,-i,-4,-h,-q,-7,-4,n,8,2,-7,8,-f,4,6,f,-a,3,-w,-a,b,f,-6,5,-q,-g,-a,-1,-5,-5,e,-8,0,-5,8,-2,b,7,g,-4,1,-6,-e,-2,-j,-i,a,-5,h,-r,0,-8,-6,-2,8,-9,-4,-g,-6,-1,-o,-10,-s,-h,-h,-6,-4,3,-u,-b,-4,-b,-5,0,0,b,-e,3,-q,-j,-2,-7,w,-12,4,-j,-1,-h,-14,-v,-4,6,3,7,-g,7,-9,g,-i,4,2,8,-9,0,-9,-16,7,0,6,-i,p,-j,c,-16,-7,-1,-l,g,-d,11,-g,j,-2,-6,5,10,-g,1j,-i,-c,-c,3,1,m,-6,f,-d,a,-a,l,-9,0,-2,-a,-d,3,-1,-4,-j,-2,0,-8,-5,-5,-e,-7,-t,-p,0,-4,-j,-7,-4,-1j,-6,-1,-4,-8,3,-3,-9,-3,-8,-9,-9,9,-v,1z,-9,1i,-l,-5,-d,c,4,4,-3,3,-j,b,-a,f,-1d,-3,-15,6,-4,d,-5,1,-i,-6,-w,e,-e,m,-l,-1,8,-n,e,-a,6,-j,2,c,6,-2,-2,-c,4,-6,m,1,o,n,4,-m,j,-6,b,-d,-d,-j,-7,-2,-1,-d,-o,-d,0,-4,-t,-8,-2,-8,-z,-g,-v,-7,-6,-6,-f,-1,-9,q,1,g,-i,r,-i,i,-6,o,-a,6,-o,12,-5,0,3,e,-a,-j,-f,n,h,-12,g,-m,-2,-8,e,-b,6,-y,9,-6,9,-l,14,-z,-6,-7,j,-d,1t,g,-1,-e,-f,-12,-i,-q,-22,-1w,-b,-l,-4,-i,6,-3,-2,-h,d,-n,3,-13,-d,-k,-l,-9,-q,-m,-1,-7,9,-g,-1,-k,-t,-g,3,-5,-7,-q,-14,-14,-o,-b,-w,0,-u,-9,-e,9,-3,d,3,9,-u,1a,-9,1e,-p,14,0,n,7,n,b,f,1,d,-8,f,3,6,-d,10,-v,13,a,16,-4,6,-9,b,-q,-5,-g,k,-o,-2,-13,-e,-q,5,-t,-9,-f,5,-y,p,-o,10,-i,d,-1,e,-9,b,b,e,4,k,-9,12,j,q,7,i,i,h,9,1,l,i,-2,d,5,e,o,f,a,h,11,-6,11,e,1x,3,b,5,7,-2,0,-5,9,2,-5,-5,3,-7,-1,-9,-6,-5,1,-5,1d,-f,5,-9,y,-b,a,7,0,c,e,6,22,-j,l,7,a,-7,2,4,g,-3,8,5,e,v,1,c,-3,5,4,4,-f,1,-7,-6,-f,-1,-8,5,-k,-5,-l,6,-d,f,5,8,-6,5,b,9,f,1,4,7,j,-1,o,9,h,0,v,-b,l,1,d,a,-2,6,-1c,q,f,a,-5,4,e,7,-15,-a,0,-6,f,-2,-2,-4,-o,-7,-6,2,2,4,-a,3,b,6,-3,2,-g,2,0,4,-a,-1,-b,-g,-8,-1,-b,-n,b,-f,-c,-1,-c,-8,-3,6,-c,1,-c,-2,7,-6,-5,-1,-d,3,8,-b,-4,-2,a,-8,0,-5,-9,2,3,-5,-6,-1,4,-9,-7,0,-8,4,-6,f,-h,k,1,e,-z,i,-b,g,-6,1,-3,-4,-1,8,-8,1,-8,-3,3,-d,p,-l,8,0,0,-5,q,-d,-2,-4,-e,6,-4,-6,7,-4,-1,-5,-a,-9,-4,-1,4,b,-7,a,-x,h,-g,c,-3,a,-d,5,-o,-d,-j,3,-f,-3,-1,-c,-m,-9,-b,-h,4,-6,-m,-k,-n,0,-a,-8,-b,a,-o,0,1,e,-7,4,7,l,-6,m,e,7,1p,-3,5,6,2,k,-i,g,-f,4,-1,7,u,-1,-3,c,9,-5,n,8,3,8,m,7,9,f,y,4,7,5,-7,f,4,g,l,6,-3,-8,6,-4,-d,-a,3,-9,a,-2,0,-4,g,5,g,-7,z,b,l,-5,2,5,e,3,-2,g,5,6,9,4,8,-8,8,0,3,e,-a,2,-1,6,1b,3,b,5,-a,5,-1g,-7,-g,9,2,a,-4,9,4,6,13,j,-1,4,-e,5,-h,-3,-a,-7,2,-6,-10,-h,-7,-e,h,-c,-9,-b,-b,-3,-9,-q,-c,1,-6,-8,-c,0,-p,15,-k,-c,-d,-2,-e,5,-7,y,9,6,1a,j,17,x,18,k,12,4,f,8,11,2,v,-7,-d,-3,b,-6,a,3,2a,-k,8,-4,0,-7,-b,-5,-g,-3,-1g,6,g,-7,1,-f,l,-5,1,4,-6,5,7,3,o,-6,8,3,-6,7,n,a,j,-4,5,7,-8,6,5,6,-7,6,s,-4,5,-5,-c,-1,0,-6,7,-3,g,2,2,6,1k,e,8,-1,-a,-6,1h,7,b,-6,c,6,-b,6,6,4,t,-4,1e,-e,7,5,-b,8,-c,1,4,4,-6,b,i,9,7,9,y,0,2,-6,-a,-8,a,-a,-2,-e,b,-6,-o,-l,b,-1,r,g,-6,5,4,7,-b,1,-2,5,8,a,-d,8,i,7,-2,7,a,-5,-4,-a,b,-1,-5,7,h,4,l,0,i,-6,-9,9,-1,a,1r,3,-8,6,c,6,1o,9,z,-1,15,5,c,9,o,4,h,-3,-e,-3,n,-1,2,-5,13,2,u,-9,-2,-5,-19,-b,10,-2,5,-7,l,5,24,-8,1,7,11,-1,g,-6,5,-6,-6,-4,s,-c,a,a,g,-4,1o,1,-8,9,e,4,2i,-6,z,-e,1o,1,8,-4,-1,-8,c,-3,1x,2,i,-9,c,3,-8,7,5,4,29,-7|dn,bh,d,-a,-8,-1,-7,-e,3,-c,g,-7,u,1,1,k,-8,3,3,7,-7,0,2,9,i,1,-a,b,-8,-2,-1,-8,-3,h,-c,3,-a,f,a,-1,0,7,h,1,0,g,-i,1,-l,-6,-o,-i,j,-s|-qk,j7,-7,-3,-z,6,g,7,j,-6|-1e0,jv,o,-2,-o,-5|-p5,jb,0,-a,d,8,c,-7,-3,-7,a,-7,h,g,1,b,t,-2,d,-5,1,-5,-8,-6,7,-5,-1,-5,-j,-7,-p,2,-f,-i,-c,-7,-e,-1,-8,-4,-1,-6,-b,-2,-d,-8,-a,-b,-5,-k,f,-1,9,-h,e,2,1n,-k,r,-2,2,-i,7,-b,f,-a,8,3,5,b,-5,f,-7,6,g,4,h,e,-8,g,-c,7,c,b,-8,o,17,1,o,-d,i,0,3,-l,g,-8,f,6,g,f,w,-x,-4,-7,19,-h,4,-8,b,-5,1,-c,-17,-j,-1s,0,-1b,-y,o,f,10,9,9,-5,-9,-6,6,-j,d,-5,h,2,a,b,0,-7,7,-4,-1k,-o,-7,1,-1,9,i,8,-r,-2,1,-3,-v,-b,-6,-7,-1,-7,8,-7,-11,-7,i,0,-l,-1,-9,-j,-6,6,4,-b,-8,-c,2,7,-7,c,1,-a,-7,1,7,-3,6,-n,-y,-l,-m,-l,0,-e,c,-v,-3,-h,-8,0,-5,7,-c,k,0,c,-c,a,-a,-5,-d,8,-s,-1,-4,-1,4,-9,-a,-2,-e,6,-m,0,-s,-e,-8,-9,3,-f,-8,-z,g,-v,j,-c,o,6,c,6,5,h,w,5,3,-7,-a,-p,-5,2,-1,-k,-5,-6,13,1,g,-7,2,-a,-6,-w,g,-l,8,-2,i,8,s,-a,b,8,2,c,6,5,f,1,g,c,7,-3,-8,-7,2,-n,7,8,-4,b,c,4,3,8,h,-g,k,0,d,-5,6,5,o,1,-8,-3,3,-5,g,-5,1,-8,g,-6,6,-c,e,-8,v,-2,r,-g,8,-n,5,-2,1,-7,-8,-8,3,-3,i,-1,0,-a,8,6,t,-a,5,-5,-2,-6,c,3,y,-5,s,-j,g,-3,9,-m,-4,-h,-10,-15,-6,-1c,-g,-14,-b,-b,-q,-4,-u,-f,-9,-a,-4,-s,-1d,-1l,-b,-6,-d,1,-m,a,-1,-5,d,-9,-2,-7,7,-4,-1,-5,-9,-d,-f,-5,-v,-1,2,-j,-6,-3,-o,-1,1,-a,7,-3,5,4,3,-6,-h,-9,-4,-f,-h,-6,-3,-7,k,-9,-4,-9,-c,-6,-6,-c,-d,-8,9,-h,-d,1,-d,-6,-2,-9,-4,-1,-z,g,-7,10,f,i,-f,3,9,8,3,h,c,-4,5,l,-7,3,-3,-d,-6,2,b,13,-4,l,4,1,i,1b,-1,z,6,d,7,26,-2,f,-b,9,-19,s,-12,22,-f,b,4,4,-5,a,g,k,-2,5,-4,-5,-6,5,1,b,8,j,c,6,5,c,d,c,-4,3,0,q,-7,8,0,8,-e,6,-9,-8,5,-6,-9,-3,-2,6,-o,6,-1,7,-e,a,-1,-5,-6,3,0,c,-k,i,2,4,-11,6,-z,n,-j,-5,-1x,q,-k,g,-2,5,4,a,-7,e,-x,s,0,8,-t,q,-9,m,-8,4,-9,2,1,-g,v,-z,9,-o,d,-9,-6,-6,-m,j,-1,d,-s,h,5,0,4,9,-d,a,-i,y,-c,a,-l,6,-12,1l,-1,p,6,r,-8,r,g,-2,5,-9,-2,j,-1a,i,-6,9,2,6,-d,5,-2,8,-r,j,-2,9,-d,8,-6,9,-p,1,-x,d,-20,e,-b,-2,2,-7,-11,-8,3,f,b,3,-3,3,-y,-j,7,-5,-9,-8,-l,-7,-l,-e,-1s,-g,1z,w,7,d,-l,-5,-d,7,-g,-4,1,9,-j,2,-f,7,-1,6,-7,4,f,g,f,0,n,7,-7,6,7,4,-16,-4,-e,3,-h,a,10,9,8,0,-1,-5,l,0,-1f,n,6,5,u,5,d,9,1h,b,n,-7,2z,-5,1z,-d,l,7,f,-1,v,7,7,-4,a,7,n,-a,e,7,1,-8,s,4,1r,-9,d,-5,-e,-5,1i,1,a,-6,b,5,-a,4,6,4,l,1,i,-8,s,-4,v,2,-2,6,9,2,g,-4,0,-9,6,8,8,0,5,a,-n,a,1,b,c,7,n,-6,e,-b,-9,-5|-vq,kb,-5,-4,n,3,d,-5,c,5,h,-d,5,4,-7,a,j,0,b,-4,9,-h,z,-a,-1,-4,-g,-1,6,-4,-3,-3,-10,4,-21,-7,-6,5,-m,2,-c,8,1d,4,-1j,1,-5,4,n,4,-x,3,f,b,r,6|-t1,ke,-9,-6,-f,7,g,1|-l7,kb,-z,-3,-b,5,1,4,r,0|-o2,kc,8,-7,9,8,q,5,h,-b,-2,-6,u,7,10,-a,1,-5,j,3,17,-f,9,-9,-i,-5,13,-9,f,-9,f,0,-3,-7,-h,-c,-s,e,-d,-1,-1,-6,s,-d,6,-a,-3,-7,-12,a,q,-i,-1c,a,-c,5,3,3,-t,a,-t,-5,-9,4,7,7,13,2,-3,3,g,f,-2,4,-14,c,7,2,-s,b,-n,-5,-2a,b,a,4,-e,0,-3,a,8,9,10,7|-rw,ki,u,0,3,-3,-a,-5,g,-4,-2,-9,-q,-3,-w,b,0,3,l,-1,-b,7|13w,kc,-11,2,m,5,e,-4|-pw,k8,-b,-8,-b,1,-6,d,f,7,14,-2,-f,-9|-xh,ju,-q,-5,-s,a,k,i,-a,6,y,1,13,-2,l,-7,-1e,-h|15v,kv,-r,-3,-j,4,3,3,i,-2|-q0,ku,-6,-4,-q,3,j,7,9,-3|14b,l0,-8,-8,-1h,-2,-k,7,5,6,14,2|-rd,lb,8,-4,-5,-d,-r,1,0,5,-g,0,-1,7,14,3|-u2,l6,4,-4,j,2,2,-5,-6,-5,-22,-6,-2,3,l,5,-1n,0,n,d,1r,-a,-e,9,j,3|fz,jn,-12,1,-3,4,-i,3,-1,5,a,2,-1,6,k,8,-9,2,o,8,-3,5,1k,c,1y,6,7,-4,-7,-3,-1u,-9,-v,-a,-v,-j,2,-9|-qb,lf,v,-3,9,-3,-3,-4,i,-5,1s,2,r,-5,3,-4,-l,-5,-1q,0,-17,4,-5,b,-16,9,4,4|-wa,lk,-1,-7,-8,-4,-s,-4,-u,0,12,e,f,0|-um,ll,-j,-3,-e,3,10,3|6v,ln,-m,-5,-i,3,7,2,-6,4,l,2,4,-4|-qm,lp,-n,0,-5,8,u,-5|-rt,lr,4,-4,-1j,5,a,3,-c,2,-1,4,1b,-5|t7,lr,-1l,-4,r,e,x,-6|53,m5,w,-7,-p,-4,-j,-i,-c,0,-l,6,9,3,-z,c,-8,8,1u,4|72,mc,k,-3,-f,-6,-1m,1,-r,7,1j,4|e7,md,-z,-5,-b,2,6,4,-n,0,1v,1|rr,lx,-1d,1,-12,d,1b,a,17,-f|-o6,m5,c,-4,-w,-a,-i,-1,-l,1,-b,5,9,6,-j,0,-h,8,o,8,-4,2,n,1,1a,-a|-j1,n3,1c,-2,i,-5,-1m,-9,m,0,-1l,-h,-1l,-5,e,-1,-7,-2,8,-5,-18,-d,j,-4,-r,-6,-1j,1,-y,2,-1,5,i,2,-5,7,x,-4,-u,9,t,9,-i,a,1f,2,-1m,0,-14,e,1p,8,n,-4,8,6,v,2,2e,1|-7j,n7,1r,-8,-2y,-7,2d,1,8,-4,-b,-5,22,7,u,-2,6,-4,-26,-b,n,-1,-k,-d,0,-c,c,-6,-w,-4,j,-5,2,-9,-b,0,d,-9,-m,-1,c,-4,-4,-3,-s,-2,d,-7,0,-4,-p,1,r,-8,3,-8,-h,-2,-k,9,3,-6,-c,-6,15,-1,-1i,-g,-15,-4,-o,-e,-1k,-c,-9,-7,-5,-d,-g,-8,4,-8,-a,-i,-e,-1,-f,9,-k,0,-x,r,-7,g,-e,9,4,7,-7,4,a,c,f,3,6,c,-q,-6,-c,3,3,c,u,-2,-q,9,-i,2,b,9,-q,l,-d,4,0,4,-r,6,-20,0,-t,9,1a,4,-16,2,-n,4,1,4,23,a,4,4,-r,3,1m,c,-4,5,1i,4,16,-3,q,5,1n,-7,-o,5,1,4,y,6,2b,4';
+let _land=null;
+function landRings(){
+  if(_land)return _land;
+  _land=LAND_ENC.split('|').map(r=>{const n=r.split(',').map(s=>parseInt(s,36)),pts=[];let x=n[0],y=n[1];pts.push([x/10,y/10]);for(let i=2;i<n.length;i+=2){x+=n[i];y+=n[i+1];pts.push([x/10,y/10])}let mn=1e9,mx=-1e9;for(const q of pts){if(q[0]<mn)mn=q[0];if(q[0]>mx)mx=q[0]}pts.mn=mn;pts.mx=mx;return pts});
+  return _land;
+}
+const ISS={pos:null,v:null,track:[],trackT:0};
+async function loadIss(){
+  try{
+    const d=await getJ(ISSU+'?units=kilometers',10000);
+    const prev=ISS.pos;
+    const p={lat:d.latitude,lon:d.longitude,alt:d.altitude,vel:d.velocity,vis:d.visibility,fp:d.footprint,t:d.timestamp*1000,slat:d.solar_lat,slon:d.solar_lon,rt:Date.now()};
+    ISS.v=null;
+    if(prev&&p.t>prev.t&&p.t-prev.t<30000){let dl=p.lon-prev.lon;if(dl>180)dl-=360;if(dl<-180)dl+=360;ISS.v={lat:(p.lat-prev.lat)/(p.t-prev.t),lon:dl/(p.t-prev.t)}}
+    ISS.pos=p; WD.iss={t:p.rt};
+    if(Date.now()-ISS.trackT>600000)loadIssTrack();
+    wMsg('iss',''); wShow('iss',true); renderIss(); return true;
+  }catch(e){wFail('iss',e);return false}
+}
+async function loadIssTrack(){
+  ISS.trackT=Date.now();
+  const base=Math.floor(Date.now()/300000)*300, ts=[];
+  for(let k=-9;k<=18;k++)ts.push(base+k*300);
+  try{
+    const parts=[ts.slice(0,10),ts.slice(10,20),ts.slice(20)];
+    const res=await Promise.all(parts.map(p=>getJ(`${ISSU}/positions?timestamps=${p.join(',')}&units=kilometers`,10000)));
+    ISS.track=res.flat().map(r=>({t:r.timestamp,lat:r.latitude,lon:r.longitude}));
+    renderIss();
+  }catch(e){ISS.trackT=Date.now()-540000}   // zkusit znovu za minutu
+}
+function issCur(){
+  const p=ISS.pos; if(!p)return null;
+  const el=Math.min(20000,Date.now()-p.rt);
+  if(!ISS.v||el<=0)return{lat:p.lat,lon:p.lon};
+  let lon=p.lon+ISS.v.lon*el; if(lon>180)lon-=360; if(lon<-180)lon+=360;
+  return{lat:Math.max(-90,Math.min(90,p.lat+ISS.v.lat*el)),lon};
+}
+function issDraw(){
+  const cv=$('#issMap'), r=cv.getBoundingClientRect(); if(!r.width||!r.height)return;
+  const dpr=window.devicePixelRatio||1, W=Math.round(r.width*dpr), H=Math.round(r.height*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,r.width,r.height);
+  const w=r.width,h=r.height, sc=Math.min((w-10)/360,(h-10)/180), mw=360*sc, mh=180*sc, ox=(w-mw)/2, oy=(h-mh)/2;
+  const X=lo=>ox+(lo+180)*sc, Y=la=>oy+(90-la)*sc, D=Math.PI/180;
+  g.save(); g.beginPath(); g.rect(ox,oy,mw,mh); g.clip();
+  g.fillStyle='#050d16'; g.fillRect(ox,oy,mw,mh);
+  g.strokeStyle='#0e1a27'; g.lineWidth=1; g.beginPath();
+  for(let lo=-150;lo<=150;lo+=30){g.moveTo(X(lo),oy);g.lineTo(X(lo),oy+mh)}
+  for(let la=-60;la<=60;la+=30){g.moveTo(ox,Y(la));g.lineTo(ox+mw,Y(la))}
+  g.stroke();
+  g.beginPath();
+  for(const ring of landRings())for(const off of [-360,0,360]){if(ring.mx+off<-180||ring.mn+off>180)continue;ring.forEach(([lo,la],i)=>i?g.lineTo(X(lo+off),Y(la)):g.moveTo(X(lo+off),Y(la)));g.closePath()}
+  g.fillStyle='#1f3a56'; g.fill('evenodd'); g.strokeStyle='#3d6a8f'; g.lineWidth=.8; g.lineJoin='round'; g.stroke();
+  const p=ISS.pos;
+  if(p){ // noc: terminátor ze souřadnic Slunce
+    const tn=Math.tan(p.slat*D)||1e-6; g.beginPath();
+    for(let lo=-180;lo<=180;lo+=2){const la=Math.atan(-Math.cos((lo-p.slon)*D)/tn)/D;lo===-180?g.moveTo(X(lo),Y(la)):g.lineTo(X(lo),Y(la))}
+    const edge=p.slat>=0?-90:90; g.lineTo(X(180),Y(edge)); g.lineTo(X(-180),Y(edge)); g.closePath();
+    g.fillStyle='rgba(0,0,0,.55)'; g.fill();
+    g.fillStyle='#fbbf24'; g.beginPath(); g.arc(X(p.slon),Y(p.slat),3,0,7); g.fill();
+  }
+  const cp=issCur();
+  if(cp){
+    const poly=(pts,dash,col,wd)=>{
+      g.beginPath(); let pl=null;
+      for(const q of pts){if(pl&&Math.abs(q.lon-pl.lon)<180)g.lineTo(X(q.lon),Y(q.lat));else g.moveTo(X(q.lon),Y(q.lat));pl=q}
+      g.setLineDash(dash); g.strokeStyle=col; g.lineWidth=wd; g.lineJoin='round'; g.stroke(); g.setLineDash([]);
+    };
+    const nowS=Date.now()/1000, tr=ISS.track;
+    if(tr.length>1){
+      poly(tr.filter(q=>q.t<=nowS).concat([cp]),[],'rgba(77,141,255,.35)',1.6);
+      poly([cp].concat(tr.filter(q=>q.t>nowS)),[4,4],'rgba(120,170,255,.9)',1.8);
+    }
+    const fx=X(cp.lon), fy=Y(cp.lat), rr=(p.fp/2/111.19);
+    g.beginPath(); g.ellipse(fx,fy,Math.min(90,rr/Math.max(.25,Math.cos(cp.lat*D)))*sc,rr*sc,0,0,7);
+    g.fillStyle='rgba(77,141,255,.10)'; g.fill(); g.strokeStyle='rgba(77,141,255,.45)'; g.lineWidth=1; g.stroke();
+    g.fillStyle='rgba(255,255,255,.22)'; g.beginPath(); g.arc(fx,fy,9,0,7); g.fill();
+    g.fillStyle='#fff'; g.beginPath(); g.arc(fx,fy,4.2,0,7); g.fill();
+    g.font='700 11px "JetBrains Mono",monospace'; g.fillStyle='#e9eef4'; g.textBaseline='middle';
+    const right=fx>ox+mw-50; g.textAlign=right?'right':'left'; g.fillText('ISS',fx+(right?-14:14),fy);
+  }
+  g.restore();
+}
+const _issVis={daylight:'Osvětlená Sluncem',eclipsed:'Ve stínu Země',visible:'Viditelná ze Země'};
+function renderIss(){
+  const p=ISS.pos; if(!p)return;
+  const cp=issCur()||p;
+  $('#issPos').innerHTML=`${fmtN(Math.abs(cp.lat),2)}° ${cp.lat>=0?'s. š.':'j. š.'}<br>${fmtN(Math.abs(cp.lon),2)}° ${cp.lon>=0?'v. d.':'z. d.'}`;
+  $('#issAge').textContent=`· před ${Math.max(0,Math.round((Date.now()-p.rt)/1000))} s`;
+  $('#issAlt').innerHTML=`${fmtN(p.alt,0)}<small>km</small>`;
+  $('#issVel').innerHTML=`${fmtN(p.vel,0)}<small>km/h</small>`;
+  $('#issVis').textContent=_issVis[p.vis]||p.vis||'—';
+  $('#issFp').textContent=`dohled ≈ ${fmtN(p.fp,0)} km`;
+  issDraw();
+}
+function secIss(){if(ISS.pos)renderIss()}
+
+/* ---------- SpaceX (Launch Library 2) ---------- */
+const SXU='https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=5&lsp__name=SpaceX&mode=normal';
+const SXST={1:['Go','up'],2:['TBD',''],3:['Úspěch','up'],4:['Neúspěch','down'],5:['Pozdrženo','down'],6:['Za letu','up'],7:['Částečný neúspěch','down'],8:['TBC','']};
+const SXSTN={1:'start potvrzen',2:'čas zatím neurčen',8:'čas čeká na potvrzení'};
+const SXPR={Second:'čas na sekundu přesně',Minute:'čas na minutu přesně',Hour:'čas na hodinu přesně',Day:'jen datum, čas zatím neznámý',Month:'jen měsíc',Quarter:'jen čtvrtletí','Half-Year':'jen pololetí',Year:'jen rok',Season:'jen roční období'};
+function shapeLaunch(r){
+  const m=r.mission||{}, pad=r.pad||{};
+  return{id:r.id,name:m.name||String(r.name||'').split('|').pop().trim(),rocket:(r.rocket&&r.rocket.configuration&&(r.rocket.configuration.full_name||r.rocket.configuration.name))||'',
+    pad:pad.name||'',loc:(pad.location&&pad.location.name)||'',net:Date.parse(r.net),prec:r.net_precision&&r.net_precision.name,st:r.status&&r.status.id,
+    desc:(m.description||'').slice(0,420),type:m.type||'',orbit:(m.orbit&&m.orbit.name)||'',img:(r.image&&(r.image.thumbnail_url||r.image.image_url))||''};
+}
+async function loadSpacex(){
+  try{
+    const d=await getJ(SXU,15000), now=Date.now();
+    const l=(d.results||[]).map(shapeLaunch).filter(x=>x.net>now-60000).slice(0,4);
+    if(!l.length)throw new Error('žádný plánovaný start');
+    WD.spacex={t:now,l}; cset('spacex',WD.spacex); wMsg('spacex',''); renderSpacex(); return true;
+  }catch(e){
+    if(/429/.test(e.message))e.hint='limit dotazů API';
+    wFail('spacex',e);
+    return false;
+  }
+}
+let sxId='';
+function sxCur(){const s=WD.spacex;return s?s.l.filter(x=>x.net>Date.now()):[]}
+function renderSpacex(){
+  const s=WD.spacex; if(!s)return;
+  const list=sxCur();
+  if(!list.length){wShow('spacex',false,'<div><b>Žádný naplánovaný start</b>Další data se stáhnou při příští obnově.</div>');return}
+  const x=list[0]; sxId=x.id; wShow('spacex',true);
+  const st=SXST[x.st]||['—',''];
+  const more=list.slice(1,3).map(y=>`<div class="sx-more"><b>${esc(y.name)}</b> · ${esc(dtShort(y.net))}</div>`).join('');
+  wBody('spacex',`<div class="sxp">
+    <div class="tile"><span class="lb">Další start SpaceX</span>
+      <div class="sx-name" id="sxName">${esc(x.name)}</div>
+      <div class="sx-sub">${esc(x.rocket)}${x.pad?' · '+esc(x.pad):''}${x.loc?'<br>'+esc(x.loc):''}</div>
+      <div class="sx-st"><span class="pill2 ${st[1]}">${esc(st[0])}</span><span>${esc(lcfirst(new Date(x.net).toLocaleString('cs-CZ',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})))}</span></div>
+      <div class="sx-st">${esc([SXSTN[x.st],SXPR[x.prec]].filter(Boolean).join(' · '))}</div>
+      <div class="sx-cd" id="sxCd"><div><b>--</b><span>dní</span></div><div><b>--</b><span>hodin</span></div><div><b>--</b><span>minut</span></div><div><b>--</b><span>sekund</span></div></div></div>
+    <div class="tile">${x.img?`<img class="sx-img" src="${esc(x.img)}" alt="" onerror="this.remove()">`:''}
+      <span class="lb">${esc([x.type,x.orbit].filter(Boolean).join(' · ')||'Mise')}</span>
+      <div class="sx-desc cl2">${esc(x.desc||'Popis mise zatím není k dispozici.')}</div>${more?`<div style="margin-top:auto">${more}</div>`:''}</div></div>`);
+  fit($('#sxName'),parseFloat(getComputedStyle($('#sxName')).fontSize)||34,16);
+  secSpacex();
+}
+function secSpacex(){
+  const s=WD.spacex; if(!s)return;
+  const list=sxCur(); if(!list.length||list[0].id!==sxId){renderSpacex();return}
+  const el=$('#sxCd'); if(!el)return;
+  const c=cdParts(list[0].net-Date.now()), b=el.querySelectorAll('b');
+  if(b.length===4){b[0].textContent=c.d;b[1].textContent=pad2(c.h);b[2].textContent=pad2(c.m);b[3].textContent=pad2(c.s)}
+}
+
+/* ---------- NASA snímek dne ---------- */
+async function loadApod(){
+  const key=(S.nasaKey||'').trim()||'DEMO_KEY';
+  try{
+    const d=await getJ(`https://api.nasa.gov/planetary/apod?api_key=${encodeURIComponent(key)}&thumbs=true`,20000);
+    const video=d.media_type==='video', img=video?(d.thumbnail_url||''):(d.url||d.hdurl||'');
+    WD.apod={t:Date.now(),date:d.date,title:d.title||'',credit:d.copyright?'© '+String(d.copyright).replace(/\s+/g,' ').trim():'NASA · veřejná doména',img,video,mt:d.media_type};
+    cset('apod',WD.apod); wMsg('apod',''); renderApod(); return true;
+  }catch(e){
+    if(/50\d/.test(e.message))e.hint='NASA API je dočasně nedostupné (DEMO_KEY má malé limity)';
+    else if(/429/.test(e.message))e.hint='překročen limit NASA API';
+    wFail('apod',e);
+    return false;
+  }
+}
+function renderApod(){
+  const a=WD.apod; if(!a)return;
+  wShow('apod',true);
+  const dt=a.date?new Date(a.date+'T12:00:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'}):'';
+  wBody('apod',`<div class="apg"><div class="ap-img">${a.img?`<img src="${esc(a.img)}" alt="${esc(a.title)}">`:`<div class="wempty">Dnešní příspěvek není obrázek (${esc(a.mt||'?')}).</div>`}</div>
+    <div class="tile ap-cap"><span class="lb">NASA · snímek dne</span><div class="ap-t cl2">${esc(a.title)}</div><div class="ap-c">${esc(dt)}${a.video?'<br>(video – náhledový snímek)':''}</div><div class="ap-c" style="margin-top:auto">${esc(a.credit)}</div></div></div>`);
+  const im=pg('apod').querySelector('.ap-img img');
+  if(im)im.onerror=()=>{im.parentNode.innerHTML='<div class="wempty">Obrázek se nepodařilo načíst.</div>'};
+}
+
+/* ---------- kurzy měn (Frankfurter / ECB) ---------- */
+const FXP=[['EUR','CZK'],['USD','CZK'],['GBP','CZK'],['CHF','CZK'],['EUR','USD'],['PLN','CZK']];
+async function loadFx(){
+  const syms=['CZK','USD','GBP','CHF','PLN'], from=dayKey(new Date(Date.now()-36*864e5));
+  try{
+    let rows;
+    try{rows=(await getJ(`https://api.frankfurter.dev/v1/${from}..?base=EUR&symbols=${syms.join(',')}`,15000)).rates}
+    catch(e){ // v1 je označena jako zastaralá, záloha přes v2
+      const r=await getJ(`https://api.frankfurter.dev/v2/rates?from=${from}&base=EUR&quotes=${syms.join(',')}`,15000); rows={};
+      for(const x of r){(rows[x.date]=rows[x.date]||{})[x.quote]=x.rate}
+    }
+    const dates=Object.keys(rows).sort(), get=(dt,c)=>c==='EUR'?1:rows[dt]&&rows[dt][c];
+    const out=FXP.map(([a,b])=>{const ser=dates.map(dt=>{const A=get(dt,a),B=get(dt,b);return A&&B?B/A:null}).filter(v=>v!=null);
+      return{a,b,v:ser[ser.length-1],prev:ser[ser.length-2],ser}});
+    if(!out[0].v)throw new Error('prázdná odpověď');
+    WD.fx={t:Date.now(),date:dates[dates.length-1],rows:out}; cset('fx',WD.fx); wMsg('fx',''); renderFx(); return true;
+  }catch(e){wFail('fx',e);return false}
+}
+function renderFx(){
+  const f=WD.fx; if(!f)return;
+  wShow('fx',true);
+  wBody('fx',`<div class="fxg">${f.rows.map(r=>{const ch=r.prev?(r.v/r.prev-1)*100:null;
+    return `<div class="tile fx-t"><div class="fx-h"><span class="lb">${r.a}/${r.b}</span><span class="pill2 ${cls(ch)}">${ch==null?'—':(ch>=0?'▲ +':'▼ ')+ch.toFixed(2).replace('.',',')+' %'}</span></div>
+      <div class="fx-v">${fmtN(r.v,r.b==='USD'?4:3)}</div><canvas></canvas></div>`}).join('')}</div>`);
+  pg('fx').querySelectorAll('canvas').forEach((cv,i)=>draw(cv,f.rows[i].ser,false));
+  if(f.date&&!pg('fx').querySelector('.wmsg.err'))wMsg('fx',`kurzy ECB k ${new Date(f.date+'T12:00:00').toLocaleDateString('cs-CZ')}`);
+}
+
+/* ---------- zajímavost ---------- */
+async function loadFact(){
+  try{
+    const d=await getJ('https://uselessfacts.jsph.pl/api/v2/facts/random?language=en',10000), t=String(d.text||'').trim();
+    if(!t)throw new Error('prázdná odpověď');
+    WD.facts={t:Date.now(),text:t}; cset('facts',WD.facts); wMsg('facts',''); renderFact(); return true;
+  }catch(e){wFail('facts',e);return false}
+}
+function renderFact(){
+  const f=WD.facts; if(!f)return;
+  wShow('facts',true);
+  const el=$('#fcTx'); el.textContent=f.text;
+  fitIn(el,$('#fcBox'),Math.min(64,Math.max(24,Math.round(Math.min(innerWidth,innerHeight)*.13))),14);
+}
+$('#fcNext').onclick=()=>{const st=WS.facts||(WS.facts={last:0,ok:false,busy:false});if(!st.busy)runW('facts')};
+
+/* ---------- registr widgetů ---------- */
+const WG={
+  weather:{int:900000,retry:60000,load:loadWeather,render:renderWeather},
+  nameday:{int:6*3600000,retry:300000,load:loadNameday,render:renderNameday,sec:secNameday,stale:()=>ND[dayKey()]==null||ND[dayKey(dayPlus(1))]==null},
+  f1:{int:1800000,retry:120000,load:loadF1,render:renderF1,sec:secF1},
+  iss:{int:120000,intVis:6000,retry:5000,load:loadIss,render:renderIss,sec:secIss},
+  spacex:{int:1800000,retry:600000,load:loadSpacex,render:renderSpacex,sec:secSpacex},
+  apod:{int:4*3600000,retry:()=>WD.apod?3600000:300000,load:loadApod,render:renderApod},
+  fx:{int:3600000,retry:120000,load:loadFx,render:renderFx},
+  facts:{int:900000,retry:60000,load:loadFact,render:renderFact}
+};
+function widgetsInit(){
+  const c0=cget('nameday'); if(c0&&typeof c0==='object')ND=c0;
+  for(const id of ['weather','f1','spacex','apod','fx','facts']){
+    const c=cget(id); if(!c||!c.t)continue;
+    if(id==='weather'&&(!c.p||c.p.lat!==S.place.lat||c.p.lon!==S.place.lon))continue;
+    WD[id]=c; WS[id]={last:c.t,ok:true,busy:false};
+  }
+  for(const id of WIDS)if(wOn(id)&&WG[id].render)WG[id].render();
+}
+/* nastavení widgetů */
+function renderWList(){
+  $('#wList').innerHTML=WIDS.map(id=>`<label class="row"><input type="checkbox" data-w="${id}" ${wOn(id)?'checked':''}><span class="g"><b>${esc(WNAME[id][0])}</b> <span class="muted">${esc(WNAME[id][1])}</span></span></label>`).join('');
+  $('#plCur').textContent=S.place.name; $('#nasaKey').value=S.nasaKey||'';
+}
+$('#wList').addEventListener('change',e=>{const c=e.target.closest('input[data-w]');if(!c)return;S.widgets=Object.assign({},S.widgets);S.widgets[c.dataset.w]=c.checked;save();applyWidgets()});
+let PLR=[];
+async function searchPlace(){
+  const q=$('#plQ').value.trim(); if(q.length<2)return;
+  try{
+    const d=await getJ(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=cs`,10000);
+    PLR=d.results||[];
+    $('#plRes').innerHTML=PLR.map((r,i)=>`<div class="row"><span class="g"><b>${esc(r.name)}</b> <span class="muted">${esc([r.admin1,r.country].filter(Boolean).join(', '))}</span></span><button class="btn sm" data-i="${i}">Vybrat</button></div>`).join('')||'<p class="note">Nic nenalezeno.</p>';
+  }catch(e){$('#plRes').innerHTML='<p class="note">Vyhledávání teď nejde, zkus to za chvíli.</p>'}
+}
+$('#plGo').onclick=searchPlace;
+$('#plQ').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlace()});
+$('#plRes').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]'); if(!b)return; const r=PLR[+b.dataset.i]; if(!r)return;
+  S.place={name:r.name,lat:+(+r.latitude).toFixed(4),lon:+(+r.longitude).toFixed(4)}; save();
+  WD.weather=null; cset('weather',null); WS.weather={last:0,ok:false,busy:false};
+  wShow('weather',false,'Načítám počasí…'); $('#plCur').textContent=S.place.name; $('#plRes').innerHTML=''; $('#plQ').value='';
+  if(wOn('weather'))widgetTick(); toast('Místo počasí: '+S.place.name);
+});
+$('#nasaKey').onchange=e=>{S.nasaKey=e.target.value.trim();save();WD.apod=null;cset('apod',null);WS.apod={last:0,ok:false,busy:false};wShow('apod',false,'Načítám snímek dne…');if(wOn('apod'))widgetTick()};
+
 /* ---------- smyčky ---------- */
 async function fullReload(){
   for(const k of Object.keys(M))if(!S.coins.includes(k))delete M[k];
@@ -736,7 +1460,7 @@ let lastRefresh=0;
 function refreshAll(){if(Date.now()-lastRefresh<10000)return;lastRefresh=Date.now();loadMarkets();loadBlock();loadNet();loadChart();if(!ws||ws.readyState>1)setupBinance()}
 
 setInterval(renderClock,1000);
-setInterval(()=>{updStatus();renderChain();tick()},1000);
+setInterval(()=>{updStatus();renderChain();tick();widgetTick()},1000);
 setInterval(()=>{applyNight();pixelShift()},60000);
 setInterval(loadMarkets,60000);
 setInterval(loadBlock,20000);
@@ -744,7 +1468,7 @@ setInterval(loadNet,600000);
 setInterval(()=>loadChart(true),300000);
 
 (async function init(){
-  renderClock(); markTf(); onPage(); applyNight();
+  widgetsInit(); renderClock(); markTf(); onPage(); applyNight();
   renderChain(); loadBlock(); loadNet();
   const ok=await loadMarkets();
   if(!ok)setTimeout(loadMarkets,8000);
