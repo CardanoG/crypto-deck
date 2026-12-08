@@ -1,9 +1,9 @@
-# Sestaví podepsané APK Crypto Deck pro Pixel 8 Pro bez Gradle (aapt2 + javac + d8 + apksigner).
+# Sestaví podepsané APK Crypto Deck pro Pixel 10 Pro bez Gradle (aapt2 + javac + d8 + apksigner).
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $sdk = "$env:LOCALAPPDATA\Android\Sdk"
-$bt = "$sdk\build-tools\35.0.0"
-$jar = "$sdk\platforms\android-35\android.jar"
+$bt = "$sdk\build-tools\36.0.0"
+$jar = "$sdk\platforms\android-36\android.jar"
 $env:JAVA_HOME = "$env:LOCALAPPDATA\Android\jdk17"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 $out = "$root\build"
@@ -25,7 +25,7 @@ Copy-Item (Join-Path (Split-Path $root) 'index.html') $assets
 $src = Get-ChildItem "$root\src" -Recurse -Filter *.java | ForEach-Object { $_.FullName }
 & javac -encoding UTF-8 -nowarn -source 11 -target 11 -Xlint:-options -classpath $jar -d "$out\classes" $src; Test-Step 'javac'
 $cls = Get-ChildItem "$out\classes" -Recurse -Filter *.class | ForEach-Object { $_.FullName }
-& "$bt\d8.bat" --release --min-api 34 --lib $jar --output $out $cls; Test-Step 'd8'
+& "$bt\d8.bat" --release --min-api 35 --lib $jar --output $out $cls; Test-Step 'd8'
 Push-Location $out
 & jar uf base.apk classes.dex; Test-Step 'jar'
 Pop-Location

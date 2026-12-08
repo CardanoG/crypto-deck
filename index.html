@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* OLED (Pixel 8 Pro): čistá černá = vypnuté pixely */
+  /* OLED (Pixel 10 Pro): čistá černá = vypnuté pixely */
   --bg:#000;--panel:#090c11;--panel2:#10151c;--line:#181e27;--text:#e9eef4;--muted:#7a8592;
   --sx:0px;--sy:0px;
   --up:#22c55e;--down:#ef4444;--accent:#4d8dff;--glow:transparent;
@@ -282,7 +282,7 @@ const CG='https://api.coingecko.com/api/v3', BN='https://api.binance.com', BF='h
 const UP='#22c55e', DOWN='#ef4444';
 const LS='cryptodeck.v2';
 const DEF={coins:['cardano','bitcoin','ethereum','solana'],main:'cardano',cur:'usd',rotate:0,cycle:15,blockSound:true,alerts:[],tf:'1d',bfKey:'',night:'23-6',shift:true};
-const APP=!!window.CryptoDeck;   // běží v Android aplikaci (Pixel 8 Pro)
+const APP=!!window.CryptoDeck;   // běží v Android aplikaci (Pixel 10 Pro)
 if(APP)document.body.classList.add('app');
 // Shelley: epocha 208 začala 29. 7. 2020 21:44:51 UTC (slot 4 492 800), epocha = 432 000 s
 const SH_T=1596059091, SH_SLOT=4492800, SH_EP=208, EP_LEN=432000;
@@ -697,7 +697,7 @@ $('#alList').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#alAdd').onclick=()=>{const p=parseFloat(String($('#alPrice').value).replace(',','.'));if(!(p>0))return;
   S.alerts.push({coin:$('#alCoin').value,dir:$('#alDir').value,price:p,cur:S.cur,fired:false});$('#alPrice').value='';unlockAudio();save();renderAlerts()};
 
-/* ---------- Pixel 8 Pro / OLED ---------- */
+/* ---------- Pixel 10 Pro / OLED ---------- */
 function isNight(){
   if(S.night==='off')return false;
   const [a,b]=S.night.split('-').map(Number), h=new Date().getHours();

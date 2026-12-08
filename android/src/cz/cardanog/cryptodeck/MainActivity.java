@@ -13,6 +13,8 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebSettings;
@@ -20,7 +22,7 @@ import android.webkit.WebView;
 import android.widget.FrameLayout;
 
 /**
- * Crypto Deck pro Pixel 8 Pro (Android 14+).
+ * Crypto Deck pro Pixel 10 Pro (Android 16, targetSdk 36).
  * Obal kolem assets/index.html: celá obrazovka, displej nezhasíná,
  * obsah se vyhýbá průstřelu kamery a kulatým rohům, jas ovládá stránka (noční režim).
  */
@@ -71,6 +73,9 @@ public class MainActivity extends Activity {
         });
         setContentView(root);
         immersive();
+        // Android 16 (targetSdk 36) už nevolá onBackPressed – zpět řeší OnBackInvokedCallback.
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
         web.loadUrl("file:///android_asset/index.html");
     }
 
@@ -109,7 +114,7 @@ public class MainActivity extends Activity {
             c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             c.hide(WindowInsets.Type.systemBars());
         }
-        // Pixel 8 Pro: vyžádat nejvyšší rozlišení (1344 × 2992, pokud ho systém nabízí),
+        // Pixel 10 Pro: výchozí je 1080 × 2410, v nastavení lze zapnout 1280 × 2856 – vyžádat nejvyšší dostupné
         // a v něm nejnižší obnovovací frekvenci – statický displej nepotřebuje 120 Hz (šetří baterii i OLED).
         Display d = getDisplay();
         if (d != null) {
@@ -139,19 +144,18 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
         ((FrameLayout) web.getParent()).removeView(web);
         web.destroy();
         super.onDestroy();
     }
 
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
+    /** Zpět: nejdřív se zeptá stránky (zavře alert/nastavení, vrátí na první stránku), jinak aplikaci ukončí. */
+    private final OnBackInvokedCallback backCallback = () ->
         web.evaluateJavascript("window.onBack?String(onBack()):'false'", new ValueCallback<String>() {
             @Override
             public void onReceiveValue(String handled) {
                 if (!"\"true\"".equals(handled) && !"true".equals(handled)) finish();
             }
         });
-    }
 }
